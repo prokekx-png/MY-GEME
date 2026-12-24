@@ -501,6 +501,25 @@ input,textarea,select{box-shadow:inset 0 4px 8px rgba(0,0,0,.45),0 1px 0 rgba(19
 .hero .hc>h1 br{display:block!important}
 .hero .hc>.badge,.hero .hc>p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
+<style>
+#dl3d{position:fixed;inset:0;z-index:250;display:none;flex-direction:column;align-items:center;justify-content:center;gap:56px;background:rgba(5,8,20,.9)}
+#dl3d.on{display:flex}
+#dl3d .st3{position:relative;width:150px;height:150px;perspective:600px;transform-style:preserve-3d}
+#dl3d .cube{position:absolute;left:45px;top:45px;width:60px;height:60px;transform-style:preserve-3d;animation:d3c 2.2s linear infinite}
+#dl3d .cube i{position:absolute;inset:0;border:2px solid #5ee7ff;background:linear-gradient(135deg,rgba(94,231,255,.45),rgba(62,32,152,.55));box-shadow:0 0 16px rgba(94,231,255,.6) inset}
+#dl3d .cube i:nth-child(1){transform:translateZ(30px)}
+#dl3d .cube i:nth-child(2){transform:rotateY(180deg) translateZ(30px)}
+#dl3d .cube i:nth-child(3){transform:rotateY(90deg) translateZ(30px)}
+#dl3d .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(30px)}
+#dl3d .cube i:nth-child(5){transform:rotateX(90deg) translateZ(30px)}
+#dl3d .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(30px)}
+#dl3d .ring{position:absolute;inset:0;border-radius:50%;border:4px solid transparent;border-top-color:#5ee7ff;border-bottom-color:#8b5cf6;filter:drop-shadow(0 0 8px #5ee7ff);animation:d3a 1.3s linear infinite}
+#dl3d .ring.b{animation:d3b 1.7s linear infinite}
+#dl3d b{color:#fff;font-size:16px;letter-spacing:1px}
+@keyframes d3c{to{transform:rotateX(360deg) rotateY(720deg)}}
+@keyframes d3a{from{transform:rotateX(70deg) rotateZ(0)}to{transform:rotateX(70deg) rotateZ(360deg)}}
+@keyframes d3b{from{transform:rotateY(70deg) rotateZ(360deg)}to{transform:rotateY(70deg) rotateZ(0)}}
+</style>
 </head>
 <body>
 <div class="mt" id="mt"><div><div style="font-size:60px">🛠️</div><h2>Sedang maintenance</h2><p id="mtMsg"></p></div></div>
@@ -582,6 +601,8 @@ input,textarea,select{box-shadow:inset 0 4px 8px rgba(0,0,0,.45),0 1px 0 rgba(19
 </div>
 
 <div class="page" id="page"></div>
+<div id="dl3d" role="status"><div class="st3"><div class="ring"></div><div class="ring b"></div><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><b>Menyiapkan download…</b></div>
+<script>function dl3d(v){document.getElementById('dl3d').classList.toggle('on',v)}</script>
 <div class="modal" id="modal"><div class="box"><div id="mbody"></div><button id="mclose">Tutup</button></div></div>
 
 <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" onload="window.initRT&&initRT()"></script>
@@ -606,7 +627,7 @@ function ago(d){const m=Math.floor((Date.now()-new Date(d))/60000);if(m<60)retur
 
 const CK='xz_cache_v1';
 function paint(st,data){
-  S=st||{};applySettings();
+  S=st||{};window.__xzSet=true;applySettings();
   apps=data||[];renderAll();route();
 }
 function failMsg(){const m='<div class="empty">Gagal memuat data. Periksa koneksi internet.<br><br><button class="chip on" onclick="location.reload()">Muat ulang</button></div>';$('upd').innerHTML=m;$('trend').innerHTML=m}
@@ -751,7 +772,10 @@ async function download(id){
   if(!a||a.out_of_stock||isMt(a)||DLBUSY)return;
   if(a.premium_only&&!CH.prem){showPremGate('download',a.name);return}
   DLBUSY=true;
-  const r=await claimDl(true,a.id);   /* server yang menghitung & memberi link */
+  dl3d(true);
+  let r=null;
+  try{r=(await Promise.all([claimDl(true,a.id),new Promise(ok=>setTimeout(ok,1800))]))[0];}   /* server yang menghitung & memberi link */
+  finally{dl3d(false)}
   DLBUSY=false;
   if(!r){alert('Server tidak bisa dihubungi. Periksa internet lalu coba lagi.');return}
   if(r.limit>0){QUOTA=r;quotaUI()}
@@ -909,7 +933,7 @@ function startQrisTick(){
 function showQris(){
   const P=premInfo();
   if(!QRIS_AT){QRIS_AT=Date.now();lss('xz_qa',String(QRIS_AT));startQrisTick()}
-  $('mbody').innerHTML=`<b style="font-size:18px">📱 Bayar dengan QRIS</b><p style="color:var(--mute);margin:8px 0 12px">Scan QR di bawah pakai e-wallet atau m-banking. Total bayar: <b style="color:#FFD84D">${rp(P.fin)}</b>. Setelah bayar, kirim bukti pembayaran lewat tombol WhatsApp di bawah.</p><div style="background:#fff;border-radius:16px;padding:10px"><img src="${QRIS_IMG}" alt="QRIS" style="width:100%;height:auto;display:block"></div><a href="${QRIS_IMG}" download="QRIS.jpg" style="display:block;text-align:center;margin-top:10px;color:var(--ac);font-weight:800;font-size:13px">KIRIM FOTO PEMBAYARAN</a>${waBtn()}`;
+  $('mbody').innerHTML=`<b style="font-size:18px">📱 Bayar dengan QRIS</b><ul style="margin:10px 0;padding-left:20px;line-height:1.7;font-size:14px"><li>🔓 Buka mod khusus Premium</li><li>👑 Lencana Premium dan nama emas di obrolan</li><li>✅ Sekali bayar, tanpa langganan bulanan</li></ul><p style="color:var(--mute);margin:8px 0 12px">Scan QR di bawah pakai e-wallet atau m-banking. Total bayar: <b style="color:#FFD84D">${rp(P.fin)}</b>. Setelah bayar, kirim bukti pembayaran lewat tombol WhatsApp di bawah.</p><div style="background:#fff;border-radius:16px;padding:10px"><img src="${QRIS_IMG}" alt="QRIS" style="width:100%;height:auto;display:block"></div><a href="${QRIS_IMG}" download="QRIS.jpg" style="display:block;text-align:center;margin-top:10px;color:var(--ac);font-weight:800;font-size:13px">⬇️ Simpan gambar QRIS</a>${waBtn()}<div style="margin-top:14px;font-size:13px;line-height:1.6"><b>Cara aktivasi</b><ol style="margin:6px 0;padding-left:20px"><li>Daftar nama akun di Obrolan (kalau belum).</li><li>Bayar lewat QRIS dan simpan bukti bayarnya.</li><li>Tekan tombol WhatsApp (terbuka setelah 15 detik), lalu lampirkan foto bukti.</li><li>Admin mengecek bukti, lalu mengaktifkan Premium di akunmu.</li></ol><b>Premium belum aktif?</b> Muat ulang web. Kalau masih belum, chat admin lagi di WhatsApp dengan bukti bayar dan nama akunmu.</div>`;
   $('modal').classList.add('on');
 }
 if(QRIS_AT&&!qrisOpen())startQrisTick();
@@ -1316,6 +1340,7 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     t.textContent='Popup: '+m;t.onclick=function(){t.remove()};document.body.appendChild(t);setTimeout(function(){t.remove()},20000);
   }
   function run(){
+    if(/[?&]promo=1/.test(location.search)){done();return}
     /* ambil langsung dari server tanpa cache supaya perubahan admin langsung terlihat */
     fetch(SBU+'/rest/v1/site_popup?id=eq.1&select=*',{headers:SBH,cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('server '+r.status+' (cek tabel site_popup di Supabase: jalankan sql_popup.sql)');return r.json()})
@@ -1371,7 +1396,12 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     }
     function key(e){if(e.key==='Escape')close()}
     ov.addEventListener('click',function(e){if(e.target===ov)close()});
+    /* Tutup hanya menutup. Klik iklan / Buka Sekarang (semua iklan): langsung ke QRIS */
     ov.querySelector('#adX').addEventListener('click',close);
+    ov.querySelectorAll('.ad-it').forEach(function(x){
+      x.style.cursor='pointer';
+      x.addEventListener('click',function(e){if(CH.prem)return;e.preventDefault();close();showQris()});
+    });
     document.addEventListener('keydown',key);
     if(list.length>1){
       sl.addEventListener('scroll',function(){
@@ -1395,16 +1425,24 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     if(window.__xzPPDone){show();return}
     document.addEventListener('xzpopupdone',function f(){document.removeEventListener('xzpopupdone',f);show()});
   }
+  /* buka web dengan ?ads=1 untuk melihat penyebab iklan tidak muncul */
+  function info(m){
+    if(!force)return;
+    var t=document.createElement('div');
+    t.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;z-index:400;background:#7f1d1d;color:#fff;padding:12px 14px;border-radius:12px;font:600 13px/1.4 sans-serif';
+    t.textContent='Iklan: '+m;t.onclick=function(){t.remove()};document.body.appendChild(t);
+  }
   function run(){
+    if(/[?&]promo=1/.test(location.search))return;
     Promise.all([get('site_ads_cfg?id=eq.1&select=*'),get('site_ads?select=*&order=sort_order.asc,id.asc')]).then(function(x){
       var cfg=(x[0]&&x[0][0])||{enabled:true,hide_text:'Jangan tampilkan lagi hari ini',close_text:'Tutup',autoplay_sec:5};
       if(cfg.enabled===false&&!force)return;
-      var list=(x[1]||[]).filter(live);if(!list.length)return;
+      var list=(x[1]||[]).filter(live);if(!list.length){info((x[1]||[]).length?'ada '+x[1].length+' iklan, tapi semuanya nonaktif, di luar jadwal, atau tanpa judul/gambar':'daftar iklan kosong / belum boleh dibaca. Tambah iklan di admin lalu tekan Simpan semua iklan');return}
       var mx='';list.forEach(function(a){if((a.updated_at||'')>mx)mx=a.updated_at});
       var ver=list.length+'|'+mx+'|'+(cfg.updated_at||'');
       if(!force){try{var h=JSON.parse(localStorage.getItem(AK)||'null');if(h&&h.d===today()&&h.v===ver)return}catch(e){}}
       ready={cfg:cfg,list:list,ver:ver};wait();
-    }).catch(function(e){try{console.warn('[iklan] '+(e&&e.message)+' (jalankan sql_iklan.sql di Supabase)')}catch(_){}});
+    }).catch(function(e){try{console.warn('[iklan] '+(e&&e.message)+' (jalankan sql_iklan.sql di Supabase)')}catch(_){}info((e&&e.message||'gagal mengambil data')+' (cek tabel iklan: jalankan sql_iklan.sql di Supabase)');});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
@@ -1650,14 +1688,11 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     if(navigator.share)navigator.share({title:document.title,text:text,url:u}).catch(function(x){if(x.name!=='AbortError')copy(u)});
     else copy(u);
   });
-  /* yang membuka link promo diarahkan ke kartu promo setelah popup & iklan ditutup */
+  /* yang membuka link promo langsung melihat gambar QRIS (setelah harga dimuat) */
   if(/[?&]promo=1/.test(location.search)){
-    var n=0,t=setInterval(function(){
-      var el=document.getElementById('pcard');
-      if(window.__xzPPDone&&!document.querySelector('.pp-ov')&&el&&el.firstChild){
-        if(++n>2){clearInterval(t);el.scrollIntoView({behavior:'smooth',block:'center'})}
-      }else n=0;
-    },400);
+    var t=setInterval(function(){
+      if(window.__xzSet){clearInterval(t);if(!CH.prem)showQris()}
+    },200);
   }
 })();
 </script>
