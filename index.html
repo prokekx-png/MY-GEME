@@ -268,8 +268,9 @@ a:active,button:active,.chip:active,.card:active,.uc:active,.tile:active,.round:
 .dl.lockp{background:linear-gradient(90deg,#FFD84D,#FF9F1A);color:#3A2A00;box-shadow:0 8px 30px rgba(255,159,26,.3)}
 .dl.lockp svg{background:rgba(255,255,255,.4)}
 .rb.fav{right:68px;font-size:22px}
-.cm.prem b{color:#FFD84D;text-shadow:0 1px 2px rgba(0,0,0,.8)}
-.cm.prem b .pb{color:#3A2A00;text-shadow:none}
+.cm.prem b{color:#FFE45C;font-size:14px;letter-spacing:.3px;margin-bottom:4px;text-shadow:0 1px 0 #d98a00,0 2px 0 #a35f00,0 3px 0 #6b3b00,0 5px 6px rgba(0,0,0,.85)}
+.cm.prem b .pb{color:#3A2A00;letter-spacing:.4px;text-shadow:none}
+.pb{text-shadow:none!important}
 .chh b .chi{display:inline-block}
 .pfa{display:block;margin-top:10px;background:linear-gradient(90deg,#FFD84D,#FF9F1A);color:#3A2A00;font-weight:800;border-radius:12px;padding:12px 14px;text-align:center}
 .rqt{display:block;width:100%;margin:8px 0;background:var(--bg);border:1px solid var(--line);color:#fff;border-radius:12px;padding:10px 12px;font:inherit;outline:0;resize:vertical}
@@ -531,6 +532,21 @@ input,textarea,select{box-shadow:inset 0 4px 8px rgba(0,0,0,.45),0 1px 0 rgba(19
 /* ===== TULISAN 3D (hanya layar bened) ===== */
 .xz-ban h1,.xz-ban p{text-shadow:0 1px 0 #35c3ee,0 2px 0 #1b8fc4,0 3px 0 #0d5f8c,0 4px 0 #08405f,0 6px 8px rgba(0,0,0,.7)!important}
 </style>
+<style>
+.av{display:inline-flex;width:28px;height:28px;border-radius:50%;overflow:hidden;align-items:center;justify-content:center;background:rgba(255,255,255,.12);vertical-align:middle;margin-right:6px;font-size:16px;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.big{width:56px;height:56px;margin:0;font-size:32px}
+.avbtn{position:relative;border:0;background:none;padding:0;cursor:pointer;flex:none}
+.avbtn i{position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:14px}
+</style>
+<style>
+#bncount{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:#FF3B5C;font:800 11px/18px sans-serif;font-style:normal}
+#bncount.hide{display:none}
+.bntag{margin:6px 0 2px;padding-top:6px;border-top:1px solid rgba(255,59,92,.45);color:#FF7A8F;font-size:12px;font-weight:700;text-shadow:none}
+.bnrow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.bnrow small{display:block;color:var(--mute)}
+#blist{max-height:55vh;overflow:auto;margin-top:8px}
+</style>
 </head>
 <body>
 <div class="mt" id="mt"><div><div style="font-size:60px">🛠️</div><h2>Sedang maintenance</h2><p id="mtMsg"></p></div></div>
@@ -539,6 +555,7 @@ input,textarea,select{box-shadow:inset 0 4px 8px rgba(0,0,0,.45),0 1px 0 rgba(19
   <div class="hd">
     <div class="logo" id="logo"><img id="logoimg" alt="XITERZ" hidden><span id="logot">X</span></div>
     <div class="grow"><div class="nm" id="nm">MY <em>GEME XITERZ ★</em></div><div class="tl" id="tl">Tempat download APK</div></div>
+    <button class="round" id="banbtn" aria-label="Daftar akun kena bened">🚫<i id="bncount" class="hide"></i></button>
     <button class="round" id="bell" aria-label="Pengumuman"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg><i id="bdot" class="hide"></i></button>
     <a class="round" href="#info" aria-label="Info"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
   </div>
@@ -877,7 +894,7 @@ async function unrPoll(){
   }catch(e){}
 }
 const PREM=new Set(),PB=' <span class="pb">👑 PREMIUM</span>';
-function chatMsgHtml(m){const pr=PREM.has(m.client_id);return `<div class="cm ${m.client_id===CH.cid?'me':''}${pr?' prem':''}" data-cid="${esc(m.client_id)}"><b>${esc(m.name)}${pr?PB:''}</b><p>${esc(m.body??m.message??m.pesan??m.content??m.text??m.msg??m.isi??'')}</p><small>${ctime(m.created_at)}</small></div>`}
+function chatMsgHtml(m){const pr=PREM.has(m.client_id);return `<div class="cm ${m.client_id===CH.cid?'me':''}${pr?' prem':''}" data-cid="${esc(m.client_id)}"><b>${avTag(m.client_id)}${esc(m.name)}${pr?PB:''}</b><p>${esc(m.body??m.message??m.pesan??m.content??m.text??m.msg??m.isi??'')}</p><small>${ctime(m.created_at)}</small></div>`}
 function chatAdd(list){
   const box=$('chl'),near=box.scrollHeight-box.scrollTop-box.clientHeight<90;
   let added=false;
@@ -888,6 +905,7 @@ function chatAdd(list){
     if(m.client_id===CH.cid){const k=PEND.findIndex(x=>x.body===m.body);if(k>=0){const el=$(PEND[k].id);if(el)el.remove();PEND.splice(k,1)}}
     added=true;box.insertAdjacentHTML('beforeend',chatMsgHtml(m));
   });
+  if(added){avLoad(list.map(m=>m.client_id));blChat()}
   if(added&&(near||CH.first))box.scrollTop=box.scrollHeight;
   if(CH.open&&!document.hidden)markRead(CH.last);
 }
@@ -906,6 +924,7 @@ async function chatLoad(){
     r.reverse();
     if(!r.length)$('cempty').textContent='Belum ada pesan. Jadi yang pertama menyapa 👋';
     chatAdd(r);
+    blChat();blLoad();
   }catch(e){
     $('cempty').textContent=(String(e.message)==='404')?'Obrolan belum aktif: tabel belum dibuat. Admin perlu menjalankan chat.sql di Supabase.':'Gagal memuat obrolan. Periksa koneksi internet.';
   }
@@ -1118,10 +1137,12 @@ function applyPrem(){
   if(LP!==CH.prem){LP=CH.prem;renderAll();if(/^#app-/.test(location.hash))route()}
 }
 const GIFT={cid:'',gift:false,renamed:true};
+let DEV=lsg('xz_dev');if(!DEV){DEV=Math.random().toString(36).slice(2)+Date.now().toString(36);lss('xz_dev',DEV)}
+const giftClaim=code=>rpc('xz_gift_claim',{p_code:code,p_device:DEV,p_current:CH.cid});
 const rpc=(fn,a)=>fetch(SBU+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify(a)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 async function giftCheck(){
   if(!CH.reg)return;const cid=CH.cid;
-  try{const j=await rpc('xz_gift_status',{p_client:cid});GIFT.cid=cid;GIFT.gift=!!j.gift;GIFT.renamed=!!j.renamed;acctRender()}catch(e){}
+  try{const j=await rpc('xz_gift_status',{p_client:cid});GIFT.cid=cid;GIFT.gift=!!j.gift;GIFT.renamed=!!j.renamed;acctRender();if(j.gift&&CH.code)await giftClaim(CH.code)}catch(e){}
 }
 const giftBisa=()=>GIFT.cid===CH.cid&&GIFT.gift&&!GIFT.renamed&&!!CH.code&&CH.prem;
 function showGiftName(){
@@ -1147,11 +1168,105 @@ async function giftRename(){
   }catch(e){E('Gagal terhubung. Coba lagi.')}
   GBUSY=false;
 }
+/* ===== keluar dari akun ===== */
+async function showKeluar(){
+  if(!CH.code)await ensureCode();
+  $('mbody').innerHTML=`<b style="font-size:18px">🚪 Keluar dari akun?</b><p style="color:var(--mute);margin:8px 0 12px">Kamu akan keluar dari <b>${esc(CH.nick)}</b>. ${CH.code?'Simpan kode ini dulu. Tanpa kode, akun'+(CH.prem?' dan Premium':'')+' tidak bisa dibuka lagi.':'<b>Akun ini belum punya kode.</b> Minta admin membuatkan kode dulu, kalau tidak akun'+(CH.prem?' dan Premium':'')+' bisa hilang.'}</p>${CH.code?`<div style="font-size:20px;font-weight:800;letter-spacing:2px;text-align:center;color:#FFD84D;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;user-select:all">${esc(CH.code)}</div><button id="copycode" data-code="${esc(CH.code)}">Salin kode</button>`:''}<button id="keluarya" style="background:#FF4D6A;color:#fff">Ya, keluar</button>`;
+  $('modal').classList.add('on');
+}
+async function doKeluar(){
+  const b=$('keluarya');b.disabled=true;b.textContent='Keluar…';
+  /* akun hadiah: catat HP ini sebagai pemiliknya supaya bisa masuk lagi */
+  try{if(CH.code)await giftClaim(CH.code)}catch(e){}
+  ['xz_nick','xz_reg','xz_code','xz_prem','xz_rate'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  lss('xz_cid',Math.random().toString(36).slice(2)+Date.now().toString(36));
+  location.reload();
+}
+/* ===== FOTO PROFIL ===== */
+const AV=new Map(); /* client_id -> foto */
+const avOk=p=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p||'');
+const avIn=(c,ic)=>AV.get(c)?`<img src="${AV.get(c)}" alt="">`:ic;
+const avTag=c=>`<span class="av" data-av-of="${esc(c)}" data-ic="👤">${avIn(c,'👤')}</span>`;
+function avDraw(){document.querySelectorAll('[data-av-of]').forEach(e=>{e.innerHTML=avIn(e.dataset.avOf,e.dataset.ic)})}
+async function avLoad(ids){
+  ids=[...new Set(ids)].filter(Boolean);if(!ids.length)return;
+  try{
+    const r=await sbGet('xz_avatars?select=client_id,photo&client_id=in.('+ids.map(i=>encodeURIComponent('"'+i.replace(/["\\]/g,'')+'"')).join(',')+')');
+    ids.forEach(i=>AV.delete(i));
+    r.forEach(x=>{if(avOk(x.photo))AV.set(x.client_id,x.photo)});
+    avDraw();
+  }catch(e){}
+}
+/* potong kotak di tengah, kecilkan jadi 128px */
+async function avShrink(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const im=new Image();im.src=url;await im.decode();
+    const c=document.createElement('canvas');c.width=c.height=128;
+    const m=Math.min(im.naturalWidth,im.naturalHeight),x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,128,128);
+    x.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,128,128);
+    return c.toDataURL('image/jpeg',.8);
+  }finally{URL.revokeObjectURL(url)}
+}
+function avKey(){let k=lsg('xz_avk');if(!k){k=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');lss('xz_avk',k)}return k}
+async function avSave(file){
+  try{
+    const photo=await avShrink(file);
+    const r=await fetch(SBU+'/rest/v1/rpc/xz_set_avatar',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid,p_key:avKey(),p_photo:photo})});
+    if(!r.ok)throw new Error(r.status===404?'Fitur belum aktif. Admin perlu menjalankan avatar.sql di Supabase.':'Server menolak foto ('+r.status+').');
+    if((await r.json())!==true)throw new Error('Foto tidak bisa diganti dari perangkat ini. Hubungi admin.');
+    AV.set(CH.cid,photo);avDraw();
+  }catch(e){alert('Gagal mengganti foto. '+(e.message||''))}
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('[data-avpick]'))return;
+  const f=document.createElement('input');f.type='file';f.accept='image/*';
+  f.onchange=()=>{if(f.files[0])avSave(f.files[0])};
+  f.click();
+});
+/* ===== DAFTAR BENED (umum) ===== */
+let BL=[],BLOK=false,BLSTAT='Memuat daftar…';
+const blSisa=b=>{if(!b.end)return'Permanen';const s=Math.max(0,Math.ceil((b.end-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.ceil(s%3600/60);return'Sisa '+(d?d+' hari ':'')+(h?h+' jam ':'')+m+' menit'};
+function blChat(){
+  const box=$('chl');if(!box)return;
+  const near=box.scrollHeight-box.scrollTop-box.clientHeight<90,ban=new Set(BL.map(x=>x.client_id));
+  let added=false;
+  box.querySelectorAll('.cm[data-cid]').forEach(m=>{
+    const old=m.querySelector('.bntag');
+    if(!ban.has(m.dataset.cid)){if(old)old.remove();return}
+    if(old)return;
+    const t=document.createElement('div');t.className='bntag';t.textContent='🚫 Akun ini dibened';
+    m.insertBefore(t,m.querySelector('small'));added=true;
+  });
+  if(added&&near)box.scrollTop=box.scrollHeight;
+}
+function blModal(){
+  const el=$('blist');if(!el)return;
+  el.innerHTML=!BLOK?`<p>${BLSTAT}</p>`:BL.length?BL.map(b=>`<div class="bnrow">${avTag(b.client_id)}<div><b>${esc(b.name)}</b><small>${blSisa(b)}</small></div></div>`).join(''):'<p>Tidak ada akun yang kena bened.</p>';
+}
+async function blLoad(){
+  try{
+    const r=await fetch(SBU+'/rest/v1/rpc/xz_ban_list',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:'{}',cache:'no-store'});
+    if(!r.ok){BLSTAT=r.status===404?'Fitur belum aktif. Admin perlu menjalankan daftar_bened.sql di Supabase.':'Gagal memuat daftar.';blModal();return}
+    BL=(await r.json()).map(b=>({client_id:b.client_id,name:b.name,end:b.remaining_sec==null?0:Date.now()+b.remaining_sec*1000}));BLOK=true;
+    const c=$('bncount');c.textContent=BL.length>99?'99+':BL.length;c.classList.toggle('hide',!BL.length);
+    blChat();blModal();avLoad(BL.map(b=>b.client_id));
+  }catch(e){BLSTAT='Gagal memuat daftar. Periksa koneksi internet.';blModal()}
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#banbtn'))return;
+  $('mbody').innerHTML='<b style="font-size:18px">🚫 Akun kena bened</b><div id="blist"></div>';
+  $('modal').classList.add('on');blModal();blLoad();
+});
+setTimeout(blLoad,1500);setInterval(()=>{if(!document.hidden)blLoad()},15000);
 function acctRender(){
   const el=$('acct');if(!el)return;
   if(!(CH.nick&&CH.reg)){el.classList.add('hide');return}
   el.classList.remove('hide');
-  el.innerHTML=`<div style="display:flex;align-items:center;gap:12px"><div style="font-size:32px">${CH.prem?'👑':'👤'}</div><div><b>${esc(CH.nick)}</b>${CH.prem?PB:''}<div style="color:var(--mute);font-size:13px">${CH.prem?'Akun Premium aktif':'Akun biasa'}</div></div></div>${CH.prem?'':`<button class="pbtnx" data-buyprem style="border:0;cursor:pointer;margin-top:12px">Beli Premium ${pk(premInfo().fin)}</button>`}`+(CH.code?`<div style="margin-top:10px"><button class="pbtnx" id="showcode" style="border:0;cursor:pointer;background:var(--card2);color:#fff">🔑 Lihat kode pemulihan</button></div>`:'');
+  if(!AV.has(CH.cid))avLoad([CH.cid]);
+  el.innerHTML=`<div style="display:flex;align-items:center;gap:12px"><button type="button" class="avbtn" data-avpick aria-label="Ganti foto profil"><span class="av big" data-av-of="${esc(CH.cid)}" data-ic="${CH.prem?'👑':'👤'}">${avIn(CH.cid,CH.prem?'👑':'👤')}</span><i>📷</i></button><div><b>${esc(CH.nick)}</b>${CH.prem?PB:''}<div style="color:var(--mute);font-size:13px">${CH.prem?'Akun Premium aktif':'Akun biasa'}</div></div></div>${CH.prem?'':`<button class="pbtnx" data-buyprem style="border:0;cursor:pointer;margin-top:12px">Beli Premium ${pk(premInfo().fin)}</button>`}`+(CH.code?`<div style="margin-top:10px"><button class="pbtnx" id="showcode" style="border:0;cursor:pointer;background:var(--card2);color:#fff">🔑 Lihat kode pemulihan</button></div>`:'');
+  el.insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="pbtnx" id="keluar" style="border:0;cursor:pointer;background:#FF4D6A;color:#fff">🚪 Keluar dari akun</button></div>');
   if(giftBisa())el.insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="pbtnx" id="gubah" style="border:0;cursor:pointer">✏️ Ganti nama (1 kali)</button></div>');
   if(!CH.prem)el.insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="pbtnx" id="gpakai" style="border:0;cursor:pointer;background:var(--card2);color:#fff">🎁 Punya kode bagi-bagi?</button></div>');
 }
@@ -1211,6 +1326,8 @@ async function doRestore(){
   if(c.replace(/[^A-Z0-9]/g,'').length<8){E('Isi kode pemulihan dengan lengkap.');return}
   RSB=true;E('');
   try{
+    let k=null;try{k=await giftClaim(c)}catch(e){if(e.message!=='404')throw e}
+    if(k&&!k.ok){E('Maaf, kode ini sudah dipakai orang lain'+(k.name?' (nama: '+k.name+')':'')+'.');RSB=false;return}
     const r=await fetch(SBU+'/rest/v1/rpc/xz_restore_account',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_name:n,p_code:c,p_client:CH.cid})});
     if(r.status===404)E('Fitur belum aktif: admin perlu menjalankan server_kuota.sql di Supabase.');
     else if(!r.ok)E('Gagal ('+r.status+'). Coba lagi.');
@@ -1242,6 +1359,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#gpakai')){if(confirm('Kode bagi-bagi akan memindahkan HP ini ke akun hadiah. Catat dulu kode akun lama kamu'+(CH.code?' ('+CH.code+')':'')+' kalau masih mau dipakai. Lanjut?'))showRestore();return}
   if(e.target.closest('#gubah')){showGiftName();return}
   if(e.target.closest('#gsimpan')){giftRename();return}
+  if(e.target.closest('#keluar')){showKeluar();return}
+  if(e.target.closest('#keluarya')){doKeluar();return}
   if(e.target.closest('#rsgo')){doRestore();return}
   if(e.target.closest('#showcode')){if(CH.code)showCode(CH.code,false);return}
   const cc=e.target.closest('#copycode');
@@ -1278,7 +1397,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function pendAdd(body){
   const box=$('chl'),e=$('cempty');if(e)e.remove();
   const id='p'+Date.now()+Math.random().toString(36).slice(2,5);
-  box.insertAdjacentHTML('beforeend',`<div class="cm me pend" id="${id}"><b>${esc(CH.nick)}${CH.prem?PB:''}</b><p>${esc(body)}</p><small>Mengirim…</small></div>`);
+  box.insertAdjacentHTML('beforeend',`<div class="cm me pend" id="${id}"><b>${avTag(CH.cid)}${esc(CH.nick)}${CH.prem?PB:''}</b><p>${esc(body)}</p><small>Mengirim…</small></div>`);
   box.scrollTop=box.scrollHeight;
   const it={id,body,name:CH.nick,tries:0};PEND.push(it);return it;
 }
