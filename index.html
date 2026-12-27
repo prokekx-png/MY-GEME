@@ -225,7 +225,10 @@ a:active,button:active,.chip:active,.card:active,.uc:active,.tile:active,.round:
 .round{position:relative}
 /* ===== obrolan ===== */
 .chatfab{position:fixed;right:max(18px,calc(50% - 250px));bottom:112px;width:56px;height:56px;border-radius:50%;background:var(--ac);color:#1c1238;border:0;display:grid;place-items:center;cursor:pointer;z-index:21;box-shadow:0 6px 22px rgba(94,231,255,.5)}
-#cdot{position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:#FF3B5C;border:2px solid var(--bg)}
+.chatfab{background:linear-gradient(135deg,#A855F7,#6D5BFF 55%,#EC4899);color:#fff}
+#cdot{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#FF2D4F;border:2px solid #fff;color:#fff;font:800 12px/20px 'Plus Jakarta Sans',system-ui,sans-serif;font-style:normal;text-align:center;text-shadow:none}
+#cdot.pop{animation:cpop .6s ease}
+@keyframes cpop{35%{transform:scale(1.45)}65%{transform:scale(.9)}}
 .chat{position:fixed;inset:0;background:#000;z-index:45;display:none;flex-direction:column;height:100dvh}
 .chat.on{display:flex}
 .chh{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#0a1a36;border-bottom:1px solid var(--line);max-width:640px;width:100%;margin:0 auto}
@@ -594,12 +597,12 @@ input,textarea,select{box-shadow:inset 0 4px 8px rgba(0,0,0,.45),0 1px 0 rgba(19
   <button class="fab" id="fab" aria-label="Cari"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
 </nav>
 
-<button class="chatfab" id="chatfab" aria-label="Obrolan"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L3 21l1.9-5.6A8 8 0 1121 12z"/></svg><i id="cdot" class="hide"></i></button>
+<button class="chatfab" id="chatfab" aria-label="Obrolan"><svg class="chi" width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M13 3C6.9 3 2 7 2 12c0 2.4 1.1 4.5 3 6.1L4 23l5.2-2.5c1.2.3 2.5.5 3.8.5 6.1 0 11-4 11-9S19.100000000000001 3 13 3z" fill="#fff" opacity=".6"/><path d="M19.5 11c-5.8 0-10.5 3.8-10.5 8.5S13.700000000000001 28 19.5 28c1.2 0 2.4-.2 3.5-.5L28.5 30l-1.2-4.8c1.7-1.5 2.7-3.5 2.7-5.7 0-4.7-4.7-8.5-10.5-8.5z" fill="#fff"/><g fill="#7B3FF2"><circle cx="15" cy="19.5" r="1.7"/><circle cx="19.500" cy="19.5" r="1.7"/><circle cx="24" cy="19.5" r="1.7"/></g></svg><i id="cdot" class="hide"></i></button>
 
 <button class="premfab hide" id="premfab" data-buyprem aria-label="Beli Premium"><span>👑</span><b>25K</b></button>
 
 <div class="chat" id="chat">
-  <div class="chh"><div style="flex:1;min-width:0"><b>💬 Obrolan Semua Orang</b><small id="cwho"></small></div><button class="x" id="cclose" aria-label="Tutup">✕</button></div>
+  <div class="chh"><div style="flex:1;min-width:0"><b><svg class="chi" style="vertical-align:-4px;margin-right:8px" width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M13 3C6.9 3 2 7 2 12c0 2.4 1.1 4.5 3 6.1L4 23l5.2-2.5c1.2.3 2.5.5 3.8.5 6.1 0 11-4 11-9S19.100000000000001 3 13 3z" fill="#fff" opacity=".6"/><path d="M19.5 11c-5.8 0-10.5 3.8-10.5 8.5S13.700000000000001 28 19.5 28c1.2 0 2.4-.2 3.5-.5L28.5 30l-1.2-4.8c1.7-1.5 2.7-3.5 2.7-5.7 0-4.7-4.7-8.5-10.5-8.5z" fill="#fff"/><g fill="#7B3FF2"><circle cx="15" cy="19.5" r="1.7"/><circle cx="19.500" cy="19.5" r="1.7"/><circle cx="24" cy="19.5" r="1.7"/></g></svg>Obrolan Semua Orang</b><small id="cwho"></small></div><button class="x" id="cclose" aria-label="Tutup">✕</button></div>
   <div class="chl" id="chl"><div class="cempty" id="cempty">Memuat obrolan…</div></div>
   <div class="cerr" id="cerr"></div>
   <form class="cname hide" id="chn"><div style="font-size:54px">👋</div><h2>Isi nama dulu</h2><p>Nama ini akan tampil di obrolan dan <b>tidak bisa diubah lagi</b> (hanya admin yang bisa mengubah).</p><input id="cnin" maxlength="20" placeholder="Nama panggilan kamu" autocomplete="off"><div class="cnerr" id="cnerr"></div><button type="submit">Mulai ngobrol</button><button type="button" id="chrestore" style="background:transparent;border:1px solid var(--line);color:#fff">Sudah punya akun? Pulihkan</button></form>
@@ -855,6 +858,22 @@ const lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const CH={open:false,ids:new Set(),last:0,timer:null,first:false,nick:lsg('xz_nick'),reg:lsg('xz_reg')==='1',prem:lsg('xz_prem')==='1',checking:false,cid:lsg('xz_cid'),code:lsg('xz_code')};
 if(!CH.cid){CH.cid=Math.random().toString(36).slice(2)+Date.now().toString(36);lss('xz_cid',CH.cid)}
 const ctime=d=>new Date(d).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+/* angka pesan belum dibaca */
+const UNR=new Set();let readId=parseInt(lsg('xz_read'),10);
+function unrDraw(pop){const n=UNR.size,b=$('cdot');b.textContent=n>99?'99+':n;b.classList.toggle('hide',!n);$('chatfab').setAttribute('aria-label',n?'Obrolan, '+n+' pesan baru':'Obrolan');if(pop&&n){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
+function markRead(id){if(id&&!(readId>=id)){readId=id;lss('xz_read',String(id))}UNR.clear();unrDraw()}
+function unrNew(m){if(m.client_id===CH.cid||UNR.has(m.id)||!(m.id>readId))return;UNR.add(m.id);unrDraw(true)}
+async function unrPoll(){
+  if(CH.open||document.hidden)return;
+  try{
+    if(isNaN(readId)){const l=await sbGet('xz_chat_messages?select=id&order=id.desc&limit=1');if(isNaN(readId)){readId=l.length?l[0].id:0;lss('xz_read',String(readId))}return}
+    const r=await sbGet('xz_chat_messages?select=id&id=gt.'+readId+'&client_id=neq.'+encodeURIComponent(CH.cid)+'&order=id.desc&limit=100');
+    if(CH.open)return;
+    let baru=false;const lama=new Set(UNR);UNR.clear();
+    r.forEach(x=>{if(x.id>readId){UNR.add(x.id);if(!lama.has(x.id))baru=true}});
+    unrDraw(baru);
+  }catch(e){}
+}
 const PREM=new Set(),PB=' <span class="pb">👑 PREMIUM</span>';
 function chatMsgHtml(m){const pr=PREM.has(m.client_id);return `<div class="cm ${m.client_id===CH.cid?'me':''}${pr?' prem':''}" data-cid="${esc(m.client_id)}"><b>${esc(m.name)}${pr?PB:''}</b><p>${esc(m.body??m.message??m.pesan??m.content??m.text??m.msg??m.isi??'')}</p><small>${ctime(m.created_at)}</small></div>`}
 function chatAdd(list){
@@ -868,6 +887,7 @@ function chatAdd(list){
     added=true;box.insertAdjacentHTML('beforeend',chatMsgHtml(m));
   });
   if(added&&(near||CH.first))box.scrollTop=box.scrollHeight;
+  if(CH.open&&!document.hidden)markRead(CH.last);
 }
 function chatMode(){
   chatLimits();
@@ -1108,7 +1128,7 @@ async function chatPoll(){
 }
 function chatOpen(){
   CH.open=true;$('chat').classList.add('on');document.body.style.overflow='hidden';
-  $('cdot').classList.add('hide');$('cerr').textContent='';
+  UNR.clear();unrDraw();$('cerr').textContent='';
   chatMode();CH.pt=Date.now();loadPrem().then(chatLoad);chatCheckName();
   clearInterval(CH.timer);CH.timer=setInterval(chatPoll,2500);
 }
@@ -1127,7 +1147,7 @@ async function chatCheckName(){
   CH.checking=false;chatMode();
 }
 function chatClose(){
-  CH.open=false;$('chat').classList.remove('on');clearInterval(CH.timer);
+  markRead(CH.last);CH.open=false;$('chat').classList.remove('on');clearInterval(CH.timer);
   if(!$('page').classList.contains('on'))document.body.style.overflow='';
 }
 $('chatfab').onclick=chatOpen;
@@ -1265,7 +1285,8 @@ $('chf').onsubmit=e=>{
   Q.push(pendAdd(body));runQ();inp.focus();
 };
 $('chf').querySelector('button').addEventListener('pointerdown',e=>e.preventDefault());
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)chatPoll()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){chatPoll();unrPoll()}});
+unrPoll();setInterval(unrPoll,6000);
 
 let _rt;
 function liveDl(id,n){
@@ -1370,7 +1391,7 @@ window.initRT=function(){try{
   sb.channel('chat-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'xz_chat_messages'},p=>{
     if(!p.new)return;
     if(CH.open)chatAdd([p.new]);
-    else if(p.new.client_id!==CH.cid)$('cdot').classList.remove('hide');
+    else unrNew(p.new);
   }).subscribe();
 }catch(e){}};
 if(window.supabase)initRT();
