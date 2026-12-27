@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MY GEME XITERZ ★</title>
-<link rel="preconnect" href="https://gpscywmovokmwtyscaey.supabase.co" crossorigin>
+<link rel="preconnect" href="https://zuvwmexkcmgfwqzdbxiu.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,12 +13,12 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet"></noscript>
 <script>
 /* data mulai diambil SEKARANG, tanpa menunggu library apa pun */
-var SBU='https://gpscywmovokmwtyscaey.supabase.co',SBK='sb_publishable_A3e1LhLuqa8EODF88f5qnQ_hh9xVsHy';
+var SBU='https://zuvwmexkcmgfwqzdbxiu.supabase.co',SBK='sb_publishable_qS5BNDtgS_jNeU4sxaSK-g_9J9h7iGF';
 var SBH={apikey:SBK,Authorization:'Bearer '+SBK};
 function sbGet(p){return fetch(SBU+'/rest/v1/'+p,{headers:SBH}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-function sbLoad(){return Promise.all([sbGet('settings?id=eq.1&select=*').catch(function(){return[]}),sbGet('apps?select=*&order=created_at.desc')])}
+function sbLoad(){return Promise.all([sbGet('xz_settings?id=eq.1&select=*').catch(function(){return[]}),sbGet('xz_apps?select=*&order=created_at.desc')])}
 window.__D=sbLoad();
-window.__A=sbGet('announcements?select=*&order=created_at.desc').catch(function(){return[]});
+window.__A=sbGet('xz_announcements?select=*&order=created_at.desc').catch(function(){return[]});
 </script>
 <style>
 :root{--bg:#050b1a;--card:#0f2142;--card2:#163059;--line:#24487a;--tx:#fff;--mute:#9fbcd8;--ac:#5ee7ff;--bad:#FF4D6A;--wa:#25D366}
@@ -501,24 +501,30 @@ input,textarea,select{box-shadow:inset 0 4px 8px rgba(0,0,0,.45),0 1px 0 rgba(19
 .hero .hc>h1 br{display:block!important}
 .hero .hc>.badge,.hero .hc>p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
-<style>
-#dl3d{position:fixed;inset:0;z-index:250;display:none;flex-direction:column;align-items:center;justify-content:center;gap:56px;background:rgba(5,8,20,.9)}
-#dl3d.on{display:flex}
-#dl3d .st3{position:relative;width:150px;height:150px;perspective:600px;transform-style:preserve-3d}
-#dl3d .cube{position:absolute;left:45px;top:45px;width:60px;height:60px;transform-style:preserve-3d;animation:d3c 2.2s linear infinite}
-#dl3d .cube i{position:absolute;inset:0;border:2px solid #5ee7ff;background:linear-gradient(135deg,rgba(94,231,255,.45),rgba(62,32,152,.55));box-shadow:0 0 16px rgba(94,231,255,.6) inset}
-#dl3d .cube i:nth-child(1){transform:translateZ(30px)}
-#dl3d .cube i:nth-child(2){transform:rotateY(180deg) translateZ(30px)}
-#dl3d .cube i:nth-child(3){transform:rotateY(90deg) translateZ(30px)}
-#dl3d .cube i:nth-child(4){transform:rotateY(-90deg) translateZ(30px)}
-#dl3d .cube i:nth-child(5){transform:rotateX(90deg) translateZ(30px)}
-#dl3d .cube i:nth-child(6){transform:rotateX(-90deg) translateZ(30px)}
-#dl3d .ring{position:absolute;inset:0;border-radius:50%;border:4px solid transparent;border-top-color:#5ee7ff;border-bottom-color:#8b5cf6;filter:drop-shadow(0 0 8px #5ee7ff);animation:d3a 1.3s linear infinite}
-#dl3d .ring.b{animation:d3b 1.7s linear infinite}
-#dl3d b{color:#fff;font-size:16px;letter-spacing:1px}
-@keyframes d3c{to{transform:rotateX(360deg) rotateY(720deg)}}
-@keyframes d3a{from{transform:rotateX(70deg) rotateZ(0)}to{transform:rotateX(70deg) rotateZ(360deg)}}
-@keyframes d3b{from{transform:rotateY(70deg) rotateZ(360deg)}to{transform:rotateY(70deg) rotateZ(0)}}
+<style id="xz-3d">
+/* ===== LATAR 3D ===== */
+.xz3d{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;perspective:420px;
+ background:radial-gradient(90% 45% at 50% 46%,rgba(30,120,220,.35),transparent 70%)}
+.xz3d .lt,.xz3d .lg{position:absolute;left:-100%;width:300%;height:62%;
+ background-image:linear-gradient(rgba(94,231,255,.38) 2px,transparent 2px),linear-gradient(90deg,rgba(94,231,255,.38) 2px,transparent 2px);
+ background-size:56px 56px;animation:xzjalan 2.4s linear infinite}
+.xz3d .lt{bottom:0;transform-origin:50% 100%;transform:rotateX(68deg);-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+.xz3d .lg{top:0;opacity:.45;transform-origin:50% 0;transform:rotateX(-68deg);-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+@keyframes xzjalan{to{background-position:0 56px,0 0}}
+.xz3d .kb{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:xzputar var(--d) linear infinite;opacity:.55}
+.xz3d .kb i{position:absolute;inset:0;border:1.5px solid #5ee7ff;background:rgba(40,130,230,.14);box-shadow:0 0 12px rgba(94,231,255,.35) inset}
+.xz3d .kb i:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+.xz3d .kb i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.xz3d .kb i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.xz3d .kb i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.xz3d .kb i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.xz3d .kb i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+@keyframes xzputar{from{transform:rotateX(0) rotateY(0)}to{transform:rotateX(360deg) rotateY(360deg)}}
+.xz-ban{isolation:isolate}
+.xz-ban .xz3d{z-index:-1}
+@media (prefers-reduced-motion:reduce){.xz3d *{animation:none!important}}
+/* ===== TULISAN 3D (hanya layar bened) ===== */
+.xz-ban h1,.xz-ban p{text-shadow:0 1px 0 #35c3ee,0 2px 0 #1b8fc4,0 3px 0 #0d5f8c,0 4px 0 #08405f,0 6px 8px rgba(0,0,0,.7)!important}
 </style>
 </head>
 <body>
@@ -601,8 +607,6 @@ input,textarea,select{box-shadow:inset 0 4px 8px rgba(0,0,0,.45),0 1px 0 rgba(19
 </div>
 
 <div class="page" id="page"></div>
-<div id="dl3d" role="status"><div class="st3"><div class="ring"></div><div class="ring b"></div><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><b>Menyiapkan download…</b></div>
-<script>function dl3d(v){document.getElementById('dl3d').classList.toggle('on',v)}</script>
 <div class="modal" id="modal"><div class="box"><div id="mbody"></div><button id="mclose">Tutup</button></div></div>
 
 <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" onload="window.initRT&&initRT()"></script>
@@ -627,7 +631,7 @@ function ago(d){const m=Math.floor((Date.now()-new Date(d))/60000);if(m<60)retur
 
 const CK='xz_cache_v1';
 function paint(st,data){
-  S=st||{};window.__xzSet=true;applySettings();
+  S=st||{};applySettings();
   apps=data||[];renderAll();route();
 }
 function failMsg(){const m='<div class="empty">Gagal memuat data. Periksa koneksi internet.<br><br><button class="chip on" onclick="location.reload()">Muat ulang</button></div>';$('upd').innerHTML=m;$('trend').innerHTML=m}
@@ -772,10 +776,7 @@ async function download(id){
   if(!a||a.out_of_stock||isMt(a)||DLBUSY)return;
   if(a.premium_only&&!CH.prem){showPremGate('download',a.name);return}
   DLBUSY=true;
-  dl3d(true);
-  let r=null;
-  try{r=(await Promise.all([claimDl(true,a.id),new Promise(ok=>setTimeout(ok,1800))]))[0];}   /* server yang menghitung & memberi link */
-  finally{dl3d(false)}
+  const r=await claimDl(true,a.id);   /* server yang menghitung & memberi link */
   DLBUSY=false;
   if(!r){alert('Server tidak bisa dihubungi. Periksa internet lalu coba lagi.');return}
   if(r.limit>0){QUOTA=r;quotaUI()}
@@ -806,7 +807,7 @@ function syncDl(){
 var _dlBusy=false;
 function refreshDl(){
   if(_dlBusy||document.hidden)return;_dlBusy=true;
-  sbGet('apps?select=id,downloads').then(function(r){
+  sbGet('xz_apps?select=id,downloads').then(function(r){
     var ch=false;
     (r||[]).forEach(function(x){var a=apps.find(function(y){return String(y.id)===String(x.id)});
       if(a&&(+a.downloads||0)!==(+x.downloads||0)){a.downloads=+x.downloads||0;ch=true}});
@@ -879,7 +880,7 @@ async function chatLoad(){
   CH.ids=new Set();CH.last=0;CH.first=true;
   $('chl').innerHTML='<div class="cempty" id="cempty">Memuat obrolan…</div>';
   try{
-    const r=await sbGet('chat_messages?select=*&order=id.desc&limit=100');
+    const r=await sbGet('xz_chat_messages?select=*&order=id.desc&limit=100');
     r.reverse();
     if(!r.length)$('cempty').textContent='Belum ada pesan. Jadi yang pertama menyapa 👋';
     chatAdd(r);
@@ -933,7 +934,7 @@ function startQrisTick(){
 function showQris(){
   const P=premInfo();
   if(!QRIS_AT){QRIS_AT=Date.now();lss('xz_qa',String(QRIS_AT));startQrisTick()}
-  $('mbody').innerHTML=`<b style="font-size:18px">📱 Bayar dengan QRIS</b><ul style="margin:10px 0;padding-left:20px;line-height:1.7;font-size:14px"><li>🔓 Buka mod khusus Premium</li><li>👑 Lencana Premium dan nama emas di obrolan</li><li>✅ Sekali bayar, tanpa langganan bulanan</li></ul><p style="color:var(--mute);margin:8px 0 12px">Scan QR di bawah pakai e-wallet atau m-banking. Total bayar: <b style="color:#FFD84D">${rp(P.fin)}</b>. Setelah bayar, kirim bukti pembayaran lewat tombol WhatsApp di bawah.</p><div style="background:#fff;border-radius:16px;padding:10px"><img src="${QRIS_IMG}" alt="QRIS" style="width:100%;height:auto;display:block"></div><a href="${QRIS_IMG}" download="QRIS.jpg" style="display:block;text-align:center;margin-top:10px;color:var(--ac);font-weight:800;font-size:13px">⬇️ Simpan gambar QRIS</a>${waBtn()}<div style="margin-top:14px;font-size:13px;line-height:1.6"><b>Cara aktivasi</b><ol style="margin:6px 0;padding-left:20px"><li>Daftar nama akun di Obrolan (kalau belum).</li><li>Bayar lewat QRIS dan simpan bukti bayarnya.</li><li>Tekan tombol WhatsApp (terbuka setelah 15 detik), lalu lampirkan foto bukti.</li><li>Admin mengecek bukti, lalu mengaktifkan Premium di akunmu.</li></ol><b>Premium belum aktif?</b> Muat ulang web. Kalau masih belum, chat admin lagi di WhatsApp dengan bukti bayar dan nama akunmu.</div>`;
+  $('mbody').innerHTML=`<b style="font-size:18px">📱 Bayar dengan QRIS</b><p style="color:var(--mute);margin:8px 0 12px">Scan QR di bawah pakai e-wallet atau m-banking. Total bayar: <b style="color:#FFD84D">${rp(P.fin)}</b>. Setelah bayar, kirim bukti pembayaran lewat tombol WhatsApp di bawah.</p><div style="background:#fff;border-radius:16px;padding:10px"><img src="${QRIS_IMG}" alt="QRIS" style="width:100%;height:auto;display:block"></div><a href="${QRIS_IMG}" download="QRIS.jpg" style="display:block;text-align:center;margin-top:10px;color:var(--ac);font-weight:800;font-size:13px">KIRIM FOTO PEMBAYARAN</a>${waBtn()}`;
   $('modal').classList.add('on');
 }
 if(QRIS_AT&&!qrisOpen())startQrisTick();
@@ -993,7 +994,7 @@ async function toggleFav(b){
   }
   $('mbody').innerHTML=rateHtml(id);$('modal').classList.add('on');
   try{
-    const r=await fetch(SBU+'/rest/v1/rpc/my_rating',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid,p_app:+id})});
+    const r=await fetch(SBU+'/rest/v1/rpc/xz_my_rating',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid,p_app:+id})});
     if(r.ok){const v=+(await r.json())||0;if(v!==myRate(id)){if(v)RATE[id]=v;else delete RATE[id];lss('xz_rate',JSON.stringify(RATE));if(RID===id&&$('modal').classList.contains('on'))$('mbody').innerHTML=rateHtml(id);renderAll()}}
   }catch(e){}
 }
@@ -1001,7 +1002,7 @@ async function doRate(id,n){
   id=String(id);const m=()=>$('rmsg'),say=t=>{if(m())m().textContent=t};
   say('Mengirim…');
   try{
-    const r=await fetch(SBU+'/rest/v1/rpc/rate_app',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid,p_app:+id,p_stars:n})});
+    const r=await fetch(SBU+'/rest/v1/rpc/xz_rate_app',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid,p_app:+id,p_stars:n})});
     if(r.status===404){say('Fitur belum aktif: admin perlu menjalankan SQL_rating_bintang.sql di Supabase.');return}
     if(!r.ok){say('Gagal mengirim ('+r.status+'). Coba lagi.');return}
     const j=await r.json();
@@ -1028,7 +1029,7 @@ async function sendReq(){
   if(Date.now()-(+lsg('xz_rq')||0)<60000){m.textContent='Tunggu 1 menit sebelum kirim request lagi.';return}
   b.disabled=true;m.textContent='';
   try{
-    const r=await fetch(SBU+'/rest/v1/mod_requests',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({client_id:CH.cid,name:CH.nick||'-',body:body.slice(0,500)})});
+    const r=await fetch(SBU+'/rest/v1/xz_mod_requests',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({client_id:CH.cid,name:CH.nick||'-',body:body.slice(0,500)})});
     if(r.ok){t.value='';lss('xz_rq',String(Date.now()));m.style.color='#2ED47A';m.textContent='Request terkirim ✅ Admin akan memprosesnya lebih dulu.'}
     else m.textContent=r.status===404?'Fitur belum aktif: admin perlu menjalankan premium_fitur.sql di Supabase.':'Gagal mengirim ('+r.status+'). Coba lagi.';
   }catch(e){m.textContent='Gagal terhubung. Periksa koneksi internet.'}
@@ -1050,7 +1051,7 @@ const quotaLeft=()=>QUOTA?Math.max(0,QUOTA.limit-QUOTA.used):freeDl();
 function quotaUI(){const q=document.querySelector('.dlq b');if(q)q.textContent=quotaLeft()}
 async function claimDl(count,app){
   try{
-    const r=await fetch(SBU+'/rest/v1/rpc/claim_download',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid,p_count:count,p_app:app||null,p_code:CH.code||null})});
+    const r=await fetch(SBU+'/rest/v1/rpc/xz_claim_download',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid,p_count:count,p_app:app||null,p_code:CH.code||null})});
     if(!r.ok)return null;
     const j=await r.json();
     return j&&typeof j.ok==='boolean'?j:null;
@@ -1077,7 +1078,7 @@ function showPremGate(kind,name){
 let LP=CH.prem;
 async function loadPrem(){
   try{
-    const r=await sbGet('chat_users?select=client_id&premium=eq.true');
+    const r=await sbGet('xz_chat_users?select=client_id&premium=eq.true');
     PREM.clear();r.forEach(x=>PREM.add(x.client_id));
     CH.prem=PREM.has(CH.cid);lss('xz_prem',CH.prem?'1':'');
   }catch(e){}
@@ -1103,7 +1104,7 @@ function acctRender(){
 async function chatPoll(){
   if(!CH.open||document.hidden)return;
   if(Date.now()-(CH.pt||0)>20000){CH.pt=Date.now();loadPrem()}
-  try{chatAdd(await sbGet('chat_messages?select=*&id=gt.'+CH.last+'&order=id.asc'))}catch(e){}
+  try{chatAdd(await sbGet('xz_chat_messages?select=*&id=gt.'+CH.last+'&order=id.asc'))}catch(e){}
 }
 function chatOpen(){
   CH.open=true;$('chat').classList.add('on');document.body.style.overflow='hidden';
@@ -1115,7 +1116,7 @@ function chatOpen(){
 async function chatCheckName(){
   CH.checking=!CH.reg;chatMode();
   try{
-    const r=await sbGet('chat_users?client_id=eq.'+encodeURIComponent(CH.cid)+'&select=name');
+    const r=await sbGet('xz_chat_users?client_id=eq.'+encodeURIComponent(CH.cid)+'&select=name');
     if(r.length){CH.nick=r[0].name;CH.reg=true;lss('xz_nick',CH.nick);lss('xz_reg','1');ensureCode()}
     else{
       if(CH.reg){CH.reg=false;lss('xz_reg','');CH.code='';lss('xz_code','')} /* dihapus admin: daftar ulang */
@@ -1140,7 +1141,7 @@ let ENS=false;
 async function ensureCode(){
   if(ENS||!CH.reg||CH.code)return;ENS=true;
   try{
-    const r=await fetch(SBU+'/rest/v1/rpc/issue_recovery_code',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid})});
+    const r=await fetch(SBU+'/rest/v1/rpc/xz_issue_recovery_code',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid})});
     if(r.ok){const j=await r.json();if(j&&j.ok&&j.code){CH.code=j.code;lss('xz_code',j.code);acctRender();showCode(j.code,false)}}
   }catch(e){}
   ENS=false;
@@ -1156,7 +1157,7 @@ async function doRestore(){
   if(c.replace(/[^A-Z0-9]/g,'').length<8){E('Isi kode pemulihan dengan lengkap.');return}
   RSB=true;E('');
   try{
-    const r=await fetch(SBU+'/rest/v1/rpc/restore_account',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_name:n,p_code:c,p_client:CH.cid})});
+    const r=await fetch(SBU+'/rest/v1/rpc/xz_restore_account',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_name:n,p_code:c,p_client:CH.cid})});
     if(r.status===404)E('Fitur belum aktif: admin perlu menjalankan server_kuota.sql di Supabase.');
     else if(!r.ok)E('Gagal ('+r.status+'). Coba lagi.');
     else{
@@ -1198,14 +1199,14 @@ $('chn').onsubmit=async e=>{
   if(!confirm('Nama "'+n+'" akan permanen dan tidak bisa diubah lagi (hanya admin yang bisa). Lanjut?'))return;
   REGING=true;E('');
   try{
-    const r=await fetch(SBU+'/rest/v1/rpc/register_chat_user',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid,p_name:n})});
+    const r=await fetch(SBU+'/rest/v1/rpc/xz_register_chat_user',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid,p_name:n})});
     if(r.status===404)E('Fitur akun belum aktif: admin perlu menjalankan server_kuota.sql di Supabase.');
     else if(!r.ok)E('Gagal mendaftar nama ('+r.status+'). Coba lagi.');
     else{
       const j=await r.json();
       if(j&&j.ok){CH.nick=n;CH.reg=true;CH.code=j.code;lss('xz_nick',n);lss('xz_reg','1');lss('xz_code',j.code);chatMode();showCode(j.code,true)}
       else if(j&&j.reason==='exists'){
-        try{const x=await sbGet('chat_users?client_id=eq.'+encodeURIComponent(CH.cid)+'&select=name');
+        try{const x=await sbGet('xz_chat_users?client_id=eq.'+encodeURIComponent(CH.cid)+'&select=name');
           if(x.length){CH.nick=x[0].name;CH.reg=true;lss('xz_nick',CH.nick);lss('xz_reg','1');chatMode();ensureCode()}}catch(_){}
       }
       else if(j&&j.reason==='name')E('Nama "'+n+'" sudah dipakai orang lain, pilih nama lain.');
@@ -1225,8 +1226,10 @@ function pendAdd(body){
 }
 async function postMsg(it){
   try{
-    const r=await fetch(SBU+'/rest/v1/chat_messages',{method:'POST',headers:Object.assign({'Content-Type':'application/json','Prefer':'return=representation'},SBH),body:JSON.stringify({client_id:CH.cid,name:it.name,body:it.body}),keepalive:true});
-    if(r.ok){const j=await r.json();CH.first=false;chatAdd(j);return 'ok'}
+    const r=await fetch(SBU+'/rest/v1/xz_chat_messages',{method:'POST',headers:Object.assign({'Content-Type':'application/json','Prefer':'return=representation'},SBH),body:JSON.stringify({client_id:CH.cid,name:it.name,body:it.body}),keepalive:true});
+    if(r.ok){const j=await r.json();
+      if(!j.length){it.err='Pesan ditolak: terlalu cepat atau terlalu panjang. Kirim pesan yang wajar, pelanggaran batas panjang yang diulangi bisa kena bened.';xzBan();return 'fail'}
+      CH.first=false;chatAdd(j);return 'ok'}
     const t=await r.text();
     if(/terlalu cepat/i.test(t))return 'wait';
     let dt='';try{const o=JSON.parse(t);dt=o.message||o.hint||''}catch(x){dt=t}
@@ -1270,15 +1273,101 @@ function liveDl(id,n){
   a.downloads=n;
   clearTimeout(_rt);_rt=setTimeout(syncDl,300);
 }
-function refreshSet(){sbGet('settings?id=eq.1&select=*').then(r=>{if(r&&r[0]){const ob=dlBoost();S=Object.assign({},S,r[0]);applySettings();if(ob!==dlBoost())renderAll()}}).catch(()=>{})}
+function refreshSet(){sbGet('xz_settings?id=eq.1&select=*').then(r=>{if(r&&r[0]){const ob=dlBoost();S=Object.assign({},S,r[0]);applySettings();if(ob!==dlBoost())renderAll()}}).catch(()=>{})}
 setInterval(()=>{if(!document.hidden)refreshSet()},60000);
 setInterval(()=>{if(!document.hidden&&premInfo().end)renderPremCard()},30000);
+/* ===== SINKRON OTOMATIS DENGAN ADMIN ===== */
+const tanpaDl=(st,rows)=>JSON.stringify([st,(rows||[]).map(a=>Object.assign({},a,{downloads:0}))]);
+let _sy,_syBusy=false,_syAgain=false;
+function xzSync(){clearTimeout(_sy);_sy=setTimeout(xzRefresh,150+Math.random()*500)}
+async function xzRefresh(){
+  if(_syBusy){_syAgain=true;return}
+  _syBusy=true;
+  xzBan();if(window.xzStatus)window.xzStatus();
+  window.__A=sbGet('xz_announcements?select=*&order=created_at.desc').catch(function(){return ANN});loadAnn();
+  try{
+    const d=await sbLoad(),st=(d[0]&&d[0][0])||S,rows=d[1]||[];
+    if(tanpaDl(st,rows)!==tanpaDl(S,apps)){
+      try{localStorage.setItem(CK,JSON.stringify({st,apps:rows}))}catch(e){}
+      const u=$('upd'),l=u.scrollLeft;paint(st,rows);u.scrollLeft=l;
+    }
+  }catch(e){}
+  await xzAkun();
+  _syBusy=false;
+  if(_syAgain){_syAgain=false;xzSync()}
+}
+/* nama / premium yang diubah admin */
+async function xzAkun(){
+  if(!CH.reg)return;
+  try{
+    const r=await sbGet('xz_chat_users?client_id=eq.'+encodeURIComponent(CH.cid)+'&select=name');
+    if(!r.length){await chatCheckName();acctRender()}
+    else if(r[0].name!==CH.nick){CH.nick=r[0].name;lss('xz_nick',CH.nick);acctRender();if(CH.open)chatMode()}
+    await loadPrem();
+  }catch(e){}
+}
+/* ===== latar 3D: lantai, langit-langit, dan kubus berputar ===== */
+function xz3d(){
+  const d=document.createElement('div');d.className='xz3d';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="lg"></div><div class="lt"></div>'+[[8,16,46,14],[78,24,62,19],[16,62,34,11],[70,70,44,16],[46,8,26,9]]
+    .map(c=>'<div class="kb" style="left:'+c[0]+'%;top:'+c[1]+'%;--s:'+c[2]+'px;--d:'+c[3]+'s">'+'<i></i>'.repeat(6)+'</div>').join('');
+  return d;
+}
+/* ===== BENED ===== */
+let BAN=null,BANT=null,BANEND=0;
+function banHide(){
+  try{localStorage.removeItem('xz_ban')}catch(e){}
+  if(!BAN)return;
+  clearInterval(BANT);BAN.remove();BAN=null;
+  document.documentElement.style.overflow='';
+}
+function banShow(end){
+  BANEND=end||0;
+  try{localStorage.setItem('xz_ban',JSON.stringify({end:BANEND}))}catch(e){}
+  if(!BAN){
+    BAN=document.createElement('div');BAN.className='xz-ban';BAN.setAttribute('role','alert');
+    BAN.style.cssText='position:fixed;inset:0;z-index:2147483100;background:#050b1a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px';
+    BAN.innerHTML='<div style="font-size:64px">🚫</div><h1 style="margin:12px 0;font-size:26px">KAMU DIBENED</h1><p style="color:#9fbcd8">Akun kamu tidak bisa membuka web ini.</p><p id="banpesan" style="margin-top:14px;max-width:340px;color:#FFE9A8;font-weight:700"></p><p id="bansisa" style="margin-top:16px;font-size:20px;font-weight:800;color:#FF4D6A"></p>';
+    BAN.appendChild(xz3d());document.body.appendChild(BAN);document.documentElement.style.overflow='hidden';
+  }
+  clearInterval(BANT);
+  const t=()=>{
+    const el=BAN&&BAN.querySelector('#bansisa');if(!el)return;
+    if(!BANEND){el.textContent='PERMANEN';return}
+    const s=Math.max(0,Math.ceil((BANEND-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+    el.textContent='Sisa waktu: '+(d?d+' hari ':'')+(h?h+' jam ':'')+(m?m+' menit ':'')+(s%60)+' detik';
+    if(!s){banHide();xzBan()}
+  };
+  BANT=setInterval(t,1000);t();
+}
+async function banPesan(){
+  try{
+    const r=await fetch(SBU+'/rest/v1/rpc/xz_pelanggaran_saya',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid}),cache:'no-store'});
+    if(!r.ok)return;
+    const t=await r.json(),el=BAN&&BAN.querySelector('#banpesan');
+    if(el)el.textContent=t||'Akunmu dibened oleh admin.';
+  }catch(e){}
+}
+async function xzBan(){
+  try{
+    const r=await fetch(SBU+'/rest/v1/rpc/xz_cek_ban',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify({p_client:CH.cid}),cache:'no-store'});
+    if(!r.ok)return;
+    const j=await r.json();
+    if(j&&j.banned){banShow(j.permanent?0:Date.now()+j.remaining_sec*1000);banPesan()}else banHide();
+  }catch(e){}
+}
+/* cadangan kalau sinyal langsung tidak sampai */
+setInterval(()=>{if(!document.hidden)xzBan()},10000);
+setInterval(()=>{if(!document.hidden)xzSync()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)xzSync()});
 window.initRT=function(){try{
   const sb=supabase.createClient(SBU,SBK);
-  sb.channel('set-live').on('postgres_changes',{event:'*',schema:'public',table:'settings'},refreshSet).subscribe();
-  sb.channel('ann-live').on('postgres_changes',{event:'*',schema:'public',table:'announcements'},()=>{window.__A=sbGet('announcements?select=*&order=created_at.desc').catch(function(){return[]});loadAnn()}).subscribe();
-  sb.channel('apps-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'apps'},p=>{if(p.new)liveDl(p.new.id,+p.new.downloads||0)}).subscribe();
-  sb.channel('chat-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},p=>{
+  /* sinyal dari admin: ambil data baru saat itu juga, tanpa muat ulang */
+  sb.channel('xz-sync').on('broadcast',{event:'ubah'},()=>xzSync()).subscribe();
+  sb.channel('set-live').on('postgres_changes',{event:'*',schema:'public',table:'xz_settings'},refreshSet).subscribe();
+  sb.channel('ann-live').on('postgres_changes',{event:'*',schema:'public',table:'xz_announcements'},()=>{window.__A=sbGet('xz_announcements?select=*&order=created_at.desc').catch(function(){return[]});loadAnn()}).subscribe();
+  sb.channel('apps-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'xz_apps'},p=>{if(p.new)liveDl(p.new.id,+p.new.downloads||0)}).subscribe();
+  sb.channel('chat-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'xz_chat_messages'},p=>{
     if(!p.new)return;
     if(CH.open)chatAdd([p.new]);
     else if(p.new.client_id!==CH.cid)$('cdot').classList.remove('hide');
@@ -1287,6 +1376,8 @@ window.initRT=function(){try{
 if(window.supabase)initRT();
 applySettings();
 if(!apps.length){$('upd').innerHTML='<div class="sk skc"></div><div class="sk skc"></div>';$('trend').innerHTML='<div class="sk skr"></div><div class="sk skr"></div><div class="sk skr"></div>'}
+try{const b=JSON.parse(localStorage.getItem('xz_ban')||'null');if(b&&(!b.end||b.end>Date.now()))banShow(b.end)}catch(e){}
+xzBan();
 init();
 loadAnn();
 acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
@@ -1329,7 +1420,7 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     document.addEventListener('keydown',key);
     ov._o=document.body.style.overflow;document.body.style.overflow='hidden';
     document.body.appendChild(ov);
-    try{if(window.xzSnow)xzSnow.attach(ov.querySelector('.pp-card'),true)}catch(e){}
+    
     requestAnimationFrame(function(){ov.classList.add('on');var x=ov.querySelector('#ppX');if(x)x.focus({preventScroll:true})});
   }
   function dbg(m){
@@ -1340,9 +1431,8 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     t.textContent='Popup: '+m;t.onclick=function(){t.remove()};document.body.appendChild(t);setTimeout(function(){t.remove()},20000);
   }
   function run(){
-    if(/[?&]promo=1/.test(location.search)){done();return}
     /* ambil langsung dari server tanpa cache supaya perubahan admin langsung terlihat */
-    fetch(SBU+'/rest/v1/site_popup?id=eq.1&select=*',{headers:SBH,cache:'no-store'})
+    fetch(SBU+'/rest/v1/xz_site_popup?id=eq.1&select=*',{headers:SBH,cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('server '+r.status+' (cek tabel site_popup di Supabase: jalankan sql_popup.sql)');return r.json()})
     .then(function(r){
       var c=r&&r[0];
@@ -1396,12 +1486,7 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     }
     function key(e){if(e.key==='Escape')close()}
     ov.addEventListener('click',function(e){if(e.target===ov)close()});
-    /* Tutup hanya menutup. Klik iklan / Buka Sekarang (semua iklan): langsung ke QRIS */
     ov.querySelector('#adX').addEventListener('click',close);
-    ov.querySelectorAll('.ad-it').forEach(function(x){
-      x.style.cursor='pointer';
-      x.addEventListener('click',function(e){if(CH.prem)return;e.preventDefault();close();showQris()});
-    });
     document.addEventListener('keydown',key);
     if(list.length>1){
       sl.addEventListener('scroll',function(){
@@ -1415,7 +1500,7 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     }
     ov._o=document.body.style.overflow;document.body.style.overflow='hidden';
     document.body.appendChild(ov);
-    try{if(window.xzSnow)xzSnow.attach(ov.querySelector('.pp-card'),true)}catch(e){}
+    
     requestAnimationFrame(function(){ov.classList.add('on')});
   }
   function get(p){return fetch(SBU+'/rest/v1/'+p,{headers:SBH,cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('server '+r.status);return r.json()})}
@@ -1425,24 +1510,16 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     if(window.__xzPPDone){show();return}
     document.addEventListener('xzpopupdone',function f(){document.removeEventListener('xzpopupdone',f);show()});
   }
-  /* buka web dengan ?ads=1 untuk melihat penyebab iklan tidak muncul */
-  function info(m){
-    if(!force)return;
-    var t=document.createElement('div');
-    t.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;z-index:400;background:#7f1d1d;color:#fff;padding:12px 14px;border-radius:12px;font:600 13px/1.4 sans-serif';
-    t.textContent='Iklan: '+m;t.onclick=function(){t.remove()};document.body.appendChild(t);
-  }
   function run(){
-    if(/[?&]promo=1/.test(location.search))return;
-    Promise.all([get('site_ads_cfg?id=eq.1&select=*'),get('site_ads?select=*&order=sort_order.asc,id.asc')]).then(function(x){
+    Promise.all([get('xz_site_ads_cfg?id=eq.1&select=*'),get('xz_site_ads?select=*&order=sort_order.asc,id.asc')]).then(function(x){
       var cfg=(x[0]&&x[0][0])||{enabled:true,hide_text:'Jangan tampilkan lagi hari ini',close_text:'Tutup',autoplay_sec:5};
       if(cfg.enabled===false&&!force)return;
-      var list=(x[1]||[]).filter(live);if(!list.length){info((x[1]||[]).length?'ada '+x[1].length+' iklan, tapi semuanya nonaktif, di luar jadwal, atau tanpa judul/gambar':'daftar iklan kosong / belum boleh dibaca. Tambah iklan di admin lalu tekan Simpan semua iklan');return}
+      var list=(x[1]||[]).filter(live);if(!list.length)return;
       var mx='';list.forEach(function(a){if((a.updated_at||'')>mx)mx=a.updated_at});
       var ver=list.length+'|'+mx+'|'+(cfg.updated_at||'');
       if(!force){try{var h=JSON.parse(localStorage.getItem(AK)||'null');if(h&&h.d===today()&&h.v===ver)return}catch(e){}}
       ready={cfg:cfg,list:list,ver:ver};wait();
-    }).catch(function(e){try{console.warn('[iklan] '+(e&&e.message)+' (jalankan sql_iklan.sql di Supabase)')}catch(_){}info((e&&e.message||'gagal mengambil data')+' (cek tabel iklan: jalankan sql_iklan.sql di Supabase)');});
+    }).catch(function(e){try{console.warn('[iklan] '+(e&&e.message)+' (jalankan sql_iklan.sql di Supabase)')}catch(_){}});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
@@ -1518,7 +1595,7 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
   }
   function check(){
     if(prev||document.hidden&&OV)return;
-    fetch(SBU+'/rest/v1/rpc/get_site_status',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:'{}',cache:'no-store'})
+    fetch(SBU+'/rest/v1/rpc/xz_get_site_status',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:'{}',cache:'no-store'})
       .then(function(r){if(!r.ok)throw new Error('server '+r.status);return r.json()})
       .then(function(j){
         var was=cur;apply(j);
@@ -1534,6 +1611,7 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     }
     try{var c0=JSON.parse(localStorage.getItem(CK)||'null');if(c0&&c0.end>Date.now())show(c0.mode,c0.title,c0.msg,c0.end)}catch(e){}
     check();
+    window.xzStatus=check;
     PL=setInterval(check,60000);
     document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
   }
@@ -1541,35 +1619,41 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
 })();
 </script>
 <script>
-/* ===== SALJU / ES BERJATUHAN di latar belakang (sedang + kecil) ===== */
+/* ===== BINTANG JATUH di latar belakang (sedang + kecil) ===== */
 (function(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var W=innerWidth,H=innerHeight,dpr=Math.min(window.devicePixelRatio||1,2),T=[],F=[],running=false;
-  function crystal(){
-    var n=64,o=document.createElement('canvas');o.width=o.height=n;var g=o.getContext('2d');
-    g.translate(n/2,n/2);g.strokeStyle='#e8fbff';g.shadowOffsetY=3;g.lineCap='round';g.shadowColor='#0a7fc2';g.shadowBlur=5;
-    for(var i=0;i<6;i++){
-      g.save();g.rotate(i*Math.PI/3);
-      g.lineWidth=3.2;g.beginPath();g.moveTo(0,0);g.lineTo(0,-27);g.stroke();
-      g.lineWidth=2.4;g.beginPath();g.moveTo(0,-12);g.lineTo(-7,-20);g.moveTo(0,-12);g.lineTo(7,-20);g.stroke();
-      g.restore();
-    }
-    g.fillStyle='#fff';g.beginPath();g.arc(0,0,3.2,0,Math.PI*2);g.fill();
-    return o;
-  }
-  function dot(){
-    var n=32,o=document.createElement('canvas');o.width=o.height=n;var g=o.getContext('2d');
-    var gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);
-    gr=g.createRadialGradient(n*.38,n*.34,1,n/2,n/2,n/2);gr.addColorStop(0,'#fff');gr.addColorStop(.45,'#bff2ff');gr.addColorStop(.8,'rgba(40,160,230,.85)');gr.addColorStop(1,'rgba(40,160,230,0)');
+  /* cahaya kepala bintang */
+  function glow(c){
+    var n=48,o=document.createElement('canvas');o.width=o.height=n;var g=o.getContext('2d');
+    var gr=g.createRadialGradient(24,24,0,24,24,24);
+    gr.addColorStop(0,'#fff');gr.addColorStop(.18,c);gr.addColorStop(1,'rgba(0,0,0,0)');
     g.fillStyle=gr;g.fillRect(0,0,n,n);return o;
   }
-  var CR=crystal(),DT=dot();
+  var CR=glow('#5fd8ff');
+  /* bintang berkelip */
+  var B=[];
+  for(var b=0;b<110;b++){
+    var besar=b<16;
+    B.push({x:Math.random(),y:Math.random(),s:besar?6+Math.random()*7:.6+Math.random()*1.4,besar:besar,
+      ph:Math.random()*6.28,fq:.8+Math.random()*2.2,c:['#ffffff','#ffe27a','#8fe3ff','#d9b8ff'][b%4]});
+  }
+  function bintang(cx,w,h,t){
+    for(var i=0;i<B.length;i++){
+      var p=B[i],k=Math.abs(Math.sin(p.ph+t*p.fq)),x=p.x*w,y=p.y*h,r=p.s*(.65+.35*k);
+      cx.globalAlpha=.25+.75*k;cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=p.besar?10:0;
+      cx.beginPath();
+      if(p.besar){
+        cx.moveTo(x,y-r);cx.quadraticCurveTo(x,y,x+r,y);cx.quadraticCurveTo(x,y,x,y+r);
+        cx.quadraticCurveTo(x,y,x-r,y);cx.quadraticCurveTo(x,y,x,y-r);
+      }else cx.arc(x,y,r,0,6.2832);
+      cx.fill();
+    }
+    cx.shadowBlur=0;cx.globalAlpha=1;
+  }
   function mk(first){
-    var med=Math.random()<.35;
-    var sz=med?(Math.random()<.2?28+Math.random()*10:15+Math.random()*9):4+Math.random()*7;
-    return{x:Math.random()*W,y:first?Math.random()*H:-30-Math.random()*H*.3,s:sz,med:med,
-      v:18+sz*1.6+Math.random()*18,sw:6+Math.random()*16,ph:Math.random()*6.28,fq:.4+Math.random()*.8,
-      r:Math.random()*6.28,rv:(Math.random()-.5)*(med?1.2:0),a:med?.8:.55+Math.random()*.35};
+    var v=300+Math.random()*320;
+    return{x:Math.random()*W*1.6,y:first?Math.random()*H:-20-Math.random()*H*.8,v:v,s:80+Math.random()*120};
   }
   /* pasang kanvas salju di sebuah elemen (abs=true: di dalam kotak elemen itu saja) */
   function attach(host,abs){
@@ -1588,8 +1672,8 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     var dt=Math.min((ts-last)/1000||0,.05);last=ts;
     W=innerWidth;H=innerHeight;
     for(var i=0;i<F.length;i++){
-      var f=F[i];f.y+=f.v*dt;f.ph+=f.fq*dt;f.r+=f.rv*dt;
-      if(f.y>H+30)F[i]=mk(false);
+      var f=F[i];f.x-=f.v*.7*dt;f.y+=f.v*.7*dt;
+      if(f.y>H+200||f.x<-200)F[i]=mk(false);
     }
     for(var k=T.length-1;k>=0;k--){
       var t=T[k];
@@ -1600,11 +1684,13 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
       if(t.w!==w||t.h!==h){t.w=w;t.h=h;t.cv.width=Math.round(w*dpr);t.cv.height=Math.round(h*dpr);t.cx.setTransform(dpr,0,0,dpr,0,0)}
       var cx=t.cx,sx=w/W,sy=h/H;
       cx.clearRect(0,0,w,h);
+      bintang(cx,w,h,ts/1000);
+      cx.lineCap='round';cx.lineWidth=2.6;cx.globalAlpha=1;
       for(var j=0;j<F.length;j++){
-        var q=F[j],x=(q.x+Math.sin(q.ph)*q.sw)*sx,y=q.y*sy;
-        cx.globalAlpha=q.a;
-        if(q.med){cx.save();cx.translate(x,y);cx.rotate(q.r);cx.scale(.25+.75*Math.abs(Math.cos(q.ph*1.3)),1);cx.drawImage(CR,-q.s/2,-q.s/2,q.s,q.s);cx.restore()}
-        else cx.drawImage(DT,x-q.s/2,y-q.s/2,q.s,q.s);
+        var q=F[j],x=q.x*sx,y=q.y*sy,tx=x+q.s*.707,ty=y-q.s*.707,gr=cx.createLinearGradient(x,y,tx,ty);
+        gr.addColorStop(0,'#fff');gr.addColorStop(.25,'#5fd8ff');gr.addColorStop(1,'rgba(120,80,255,0)');
+        cx.strokeStyle=gr;cx.beginPath();cx.moveTo(x,y);cx.lineTo(tx,ty);cx.stroke();
+        cx.drawImage(CR,x-9,y-9,18,18);
       }
       cx.globalAlpha=1;
     }
@@ -1612,7 +1698,7 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
   }
   window.xzSnow={attach:attach};
   function go(){
-    var n=W<500?42:70;for(var i=0;i<n;i++)F.push(mk(true));
+    var n=W<500?12:22;for(var i=0;i<n;i++)F.push(mk(true));
     attach(document.body);
     ['page','chat','mt'].forEach(function(id){attach(document.getElementById(id))});
   }
@@ -1688,11 +1774,14 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
     if(navigator.share)navigator.share({title:document.title,text:text,url:u}).catch(function(x){if(x.name!=='AbortError')copy(u)});
     else copy(u);
   });
-  /* yang membuka link promo langsung melihat gambar QRIS (setelah harga dimuat) */
+  /* yang membuka link promo diarahkan ke kartu promo setelah popup & iklan ditutup */
   if(/[?&]promo=1/.test(location.search)){
-    var t=setInterval(function(){
-      if(window.__xzSet){clearInterval(t);if(!CH.prem)showQris()}
-    },200);
+    var n=0,t=setInterval(function(){
+      var el=document.getElementById('pcard');
+      if(window.__xzPPDone&&!document.querySelector('.pp-ov')&&el&&el.firstChild){
+        if(++n>2){clearInterval(t);el.scrollIntoView({behavior:'smooth',block:'center'})}
+      }else n=0;
+    },400);
   }
 })();
 </script>
