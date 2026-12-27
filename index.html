@@ -268,7 +268,9 @@ a:active,button:active,.chip:active,.card:active,.uc:active,.tile:active,.round:
 .dl.lockp{background:linear-gradient(90deg,#FFD84D,#FF9F1A);color:#3A2A00;box-shadow:0 8px 30px rgba(255,159,26,.3)}
 .dl.lockp svg{background:rgba(255,255,255,.4)}
 .rb.fav{right:68px;font-size:22px}
-.cm.prem b{background:linear-gradient(90deg,#FFE27A,#FF9F1A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cm.prem b{color:#FFD84D;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.cm.prem b .pb{color:#3A2A00;text-shadow:none}
+.chh b .chi{display:inline-block}
 .pfa{display:block;margin-top:10px;background:linear-gradient(90deg,#FFD84D,#FF9F1A);color:#3A2A00;font-weight:800;border-radius:12px;padding:12px 14px;text-align:center}
 .rqt{display:block;width:100%;margin:8px 0;background:var(--bg);border:1px solid var(--line);color:#fff;border-radius:12px;padding:10px 12px;font:inherit;outline:0;resize:vertical}
 .rqt:focus{border-color:#FFB800}
@@ -1115,11 +1117,43 @@ function applyPrem(){
   acctRender();renderPremCard();chatLimits();
   if(LP!==CH.prem){LP=CH.prem;renderAll();if(/^#app-/.test(location.hash))route()}
 }
+const GIFT={cid:'',gift:false,renamed:true};
+const rpc=(fn,a)=>fetch(SBU+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},SBH),body:JSON.stringify(a)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+async function giftCheck(){
+  if(!CH.reg)return;const cid=CH.cid;
+  try{const j=await rpc('xz_gift_status',{p_client:cid});GIFT.cid=cid;GIFT.gift=!!j.gift;GIFT.renamed=!!j.renamed;acctRender()}catch(e){}
+}
+const giftBisa=()=>GIFT.cid===CH.cid&&GIFT.gift&&!GIFT.renamed&&!!CH.code&&CH.prem;
+function showGiftName(){
+  $('mbody').innerHTML=`<b style="font-size:18px">🎁 Ganti nama (cuma 1 kali)</b><p style="color:var(--mute);margin:8px 0 6px">Nama kamu sekarang <b>${esc(CH.nick)}</b>. Setelah diganti, nama tidak bisa diubah lagi.</p><input class="rqt" id="gname" maxlength="20" placeholder="Nama baru" autocomplete="off"><div id="gerr" style="color:#FF8FA3;font-size:13px;min-height:18px"></div><button id="gsimpan">Simpan nama</button>`;
+  $('modal').classList.add('on');
+}
+let GBUSY=false;
+async function giftRename(){
+  if(GBUSY)return;
+  const n=$('gname').value.trim().replace(/\s+/g,' ').slice(0,20),E=m=>{$('gerr').textContent=m};
+  if(n.length<2){E('Nama minimal 2 huruf.');return}
+  if(!confirm('Ganti nama jadi "'+n+'"? Kesempatan ini cuma 1 kali.'))return;
+  GBUSY=true;E('');
+  try{
+    const j=await rpc('xz_gift_rename',{p_client:CH.cid,p_code:CH.code,p_name:n});
+    if(j.ok){
+      CH.nick=j.name;lss('xz_nick',j.name);GIFT.renamed=true;
+      $('modal').classList.remove('on');chatMode();acctRender();if(CH.open)chatLoad();
+    }else{
+      const M={used:'Kesempatan ganti nama sudah dipakai.',duplicate:'Nama sudah dipakai orang lain, pilih nama lain.',code:'Kode akun tidak cocok. Pulihkan akun lagi dengan kode terbaru.',short:'Nama terlalu pendek.',none:'Akun ini bukan akun hadiah.'};
+      E(M[j.reason]||'Gagal mengganti nama.');
+    }
+  }catch(e){E('Gagal terhubung. Coba lagi.')}
+  GBUSY=false;
+}
 function acctRender(){
   const el=$('acct');if(!el)return;
   if(!(CH.nick&&CH.reg)){el.classList.add('hide');return}
   el.classList.remove('hide');
   el.innerHTML=`<div style="display:flex;align-items:center;gap:12px"><div style="font-size:32px">${CH.prem?'👑':'👤'}</div><div><b>${esc(CH.nick)}</b>${CH.prem?PB:''}<div style="color:var(--mute);font-size:13px">${CH.prem?'Akun Premium aktif':'Akun biasa'}</div></div></div>${CH.prem?'':`<button class="pbtnx" data-buyprem style="border:0;cursor:pointer;margin-top:12px">Beli Premium ${pk(premInfo().fin)}</button>`}`+(CH.code?`<div style="margin-top:10px"><button class="pbtnx" id="showcode" style="border:0;cursor:pointer;background:var(--card2);color:#fff">🔑 Lihat kode pemulihan</button></div>`:'');
+  if(giftBisa())el.insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="pbtnx" id="gubah" style="border:0;cursor:pointer">✏️ Ganti nama (1 kali)</button></div>');
+  if(!CH.prem)el.insertAdjacentHTML('beforeend','<div style="margin-top:10px"><button class="pbtnx" id="gpakai" style="border:0;cursor:pointer;background:var(--card2);color:#fff">🎁 Punya kode bagi-bagi?</button></div>');
 }
 async function chatPoll(){
   if(!CH.open||document.hidden)return;
@@ -1189,6 +1223,7 @@ async function doRestore(){
         $('modal').classList.remove('on');
         chatMode();acctRender();renderPremCard();renderAll();
         loadPrem().then(()=>{if(CH.open)chatLoad()});
+        giftCheck().then(()=>{if(giftBisa())showGiftName()});
         RSB=false;return;
       }
       const M={
@@ -1204,6 +1239,9 @@ async function doRestore(){
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('#chrestore')){showRestore();return}
+  if(e.target.closest('#gpakai')){if(confirm('Kode bagi-bagi akan memindahkan HP ini ke akun hadiah. Catat dulu kode akun lama kamu'+(CH.code?' ('+CH.code+')':'')+' kalau masih mau dipakai. Lanjut?'))showRestore();return}
+  if(e.target.closest('#gubah')){showGiftName();return}
+  if(e.target.closest('#gsimpan')){giftRename();return}
   if(e.target.closest('#rsgo')){doRestore();return}
   if(e.target.closest('#showcode')){if(CH.code)showCode(CH.code,false);return}
   const cc=e.target.closest('#copycode');
@@ -1401,7 +1439,7 @@ try{const b=JSON.parse(localStorage.getItem('xz_ban')||'null');if(b&&(!b.end||b.
 xzBan();
 init();
 loadAnn();
-acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
+acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode();giftCheck()}
 </script>
 
 <script>
