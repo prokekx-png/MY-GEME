@@ -843,7 +843,7 @@ document.addEventListener('click',e=>{
   if(ch){cat=ch.dataset.c;renderAll();return}
   if(e.target.closest('#back')){inApp?history.back():(location.hash='#home');return}
   if(e.target.closest('#share')){
-    const u=location.href,t='Download APK yang Asli ✅ '+document.title;
+    const u='https://my-geme-xiterz.vercel.app/'+location.hash,t='Download APK yang Asli ✅ '+document.title;
     navigator.share?navigator.share({title:t,text:t,url:u}).catch(()=>{}):navigator.clipboard&&navigator.clipboard.writeText(t+'\n'+u).then(()=>alert('Link disalin'));
     return}
   if(e.target.closest('#fab')){location.hash='#library';setTimeout(()=>$('q').focus(),50);return}
@@ -1774,7 +1774,7 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode()}
 <script>
 /* ===== BAGIKAN PROMO PREMIUM (link ?promo=1) ===== */
 (function(){
-  function link(){return location.href.split('#')[0].split('?')[0]+'?promo=1'}
+  function link(){return 'https://my-geme-xiterz.vercel.app/?promo=1'}
   function copy(t){
     var no=function(){prompt('Salin link ini:',t)};
     if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){alert('Link promo disalin:\n'+t)},no);else no();
