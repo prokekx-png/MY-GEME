@@ -547,6 +547,21 @@ input,textarea,select{box-shadow:inset 0 4px 8px rgba(0,0,0,.45),0 1px 0 rgba(19
 .bnrow small{display:block;color:var(--mute)}
 #blist{max-height:55vh;overflow:auto;margin-top:8px}
 </style>
+<style>
+/* ===== SPOTLIGHT MENU BAWAH ===== */
+.bnav a{position:relative}
+.bnav .fab{overflow:visible}
+.sl{position:absolute;left:50%;top:-12px;width:68px;height:72px;transform:translateX(-50%);pointer-events:none;animation:slOn .45s ease-out}
+.sl::before{content:"";position:absolute;left:14px;right:14px;top:0;height:4px;border-radius:4px;background:#fff;box-shadow:0 0 10px 3px #5CE8FF}
+.sl::after{content:"";position:absolute;inset:4px 0 0;background:linear-gradient(rgba(140,240,255,.55),rgba(92,232,255,0));clip-path:polygon(28% 0,72% 0,100% 100%,0 100%)}
+.fab .sl{top:-52px;height:56px}
+@keyframes slOn{0%{opacity:0}30%{opacity:1}45%{opacity:.3}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sl{animation:none}}
+</style>
+<style>
+.plock{margin-top:8px;padding:7px 10px;border-radius:10px;background:linear-gradient(90deg,#FFD84D,#FF9F1A);color:#3A2A00;font-size:11.5px;font-weight:800;line-height:1.35;text-shadow:none}
+.plock.open{background:rgba(52,211,153,.16);color:#6EF0B8;border:1px solid rgba(52,211,153,.55)}
+</style>
 </head>
 <body>
 <div class="mt" id="mt"><div><div style="font-size:60px">🛠️</div><h2>Sedang maintenance</h2><p id="mtMsg"></p></div></div>
@@ -734,8 +749,10 @@ function nwHtml(a){
 function tagsOf(a){return (a.tags||'').split(',').map(x=>x.trim()).filter(Boolean)}
 function tagHtml(a){return (a.premium_only?'<span class="tg pr">👑 Premium</span>':'')+(isMt(a)?'<span class="tg m">🛠 Maintenance</span>':'')+(a.out_of_stock?'<span class="tg r">Stok habis</span>':'')+tagsOf(a).map(t=>`<span class="tg">${esc(t)}</span>`).join('')}
 function thumb(a){return a.image_url?`<img${isMt(a)?' class="mtgray"':''} src="${esc(a.image_url)}" alt="${esc(a.name)}" loading="lazy" decoding="async">`:esc(a.name.slice(0,1).toUpperCase())}
-function rowHtml(a,rk){return `<div class="card" data-id="${a.id}"><div class="thumb">${thumb(a)}${rk?`<span class="rk r${rk}">#${rk}</span>`:''}</div><div class="cinfo"><h3>${esc(a.name)}</h3><div class="sub">${rk?'🔥 ':''}${DL}${kfmt(dlShow(a))}<i>•</i><i>${esc(a.category)}</i></div><div class="tags">${tagHtml(a)}</div></div><div class="go">${CHEV}</div></div>`}
-function updHtml(a){return `<div class="uc" data-id="${a.id}"><div class="uimg">${thumb(a)}${nwHtml(a)}</div><div class="ub"><h3>${esc(a.name)}</h3>${a.category?`<span class="cb cbm">${esc(a.category)}</span>`:''}<div class="urow"><span class="dlp">${DL}${kfmt(dlShow(a))}</span>${a.version?`<span class="vb">v${esc(a.version)}</span>`:''}</div><div class="tags">${tagHtml(a)}</div></div></div>`}
+const lockTxt=()=>CH.prem?'🔓 Terbuka! Khusus kamu, member Premium':'🔒 Mod Sultan! Buka dengan Premium '+pk(premInfo().fin)+' 🔥';
+function lockHtml(a){return a.premium_only?`<div class="plock${CH.prem?' open':''}">${lockTxt()}</div>`:''}
+function rowHtml(a,rk){return `<div class="card" data-id="${a.id}"><div class="thumb">${thumb(a)}${rk?`<span class="rk r${rk}">#${rk}</span>`:''}</div><div class="cinfo"><h3>${esc(a.name)}</h3><div class="sub">${rk?'🔥 ':''}${DL}${kfmt(dlShow(a))}<i>•</i><i>${esc(a.category)}</i></div><div class="tags">${tagHtml(a)}</div>${lockHtml(a)}</div><div class="go">${CHEV}</div></div>`}
+function updHtml(a){return `<div class="uc" data-id="${a.id}"><div class="uimg">${thumb(a)}${nwHtml(a)}</div><div class="ub"><h3>${esc(a.name)}</h3>${a.category?`<span class="cb cbm">${esc(a.category)}</span>`:''}<div class="urow"><span class="dlp">${DL}${kfmt(dlShow(a))}</span>${a.version?`<span class="vb">v${esc(a.version)}</span>`:''}</div><div class="tags">${tagHtml(a)}</div>${lockHtml(a)}</div></div>`}
 const inCat=a=>cat==='Semua'||(cat==='__fav'?(CH.prem&&FAV.has(String(a.id))):a.category===cat);
 function chipsHtml(counts){
   const cats=['Semua',...new Set(apps.map(a=>a.category).filter(Boolean))];
@@ -1126,6 +1143,7 @@ async function loadPrem(){
   applyPrem();
 }
 function applyPrem(){
+  document.querySelectorAll('.plock').forEach(e=>{e.textContent=lockTxt();e.classList.toggle('open',!!CH.prem)});
   document.querySelectorAll('#chl .cm[data-cid]').forEach(el=>{
     const p=PREM.has(el.dataset.cid),b=el.querySelector('b'),has=!!b.querySelector('.pb');
     el.classList.toggle('prem',p);
@@ -1961,6 +1979,18 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode();giftCheck()}
       }else n=0;
     },400);
   }
+})();
+</script>
+<script>
+(()=>{
+  const nav=document.getElementById('bnav');
+  const spot=el=>{
+    nav.querySelectorAll('.sl').forEach(x=>x.remove());
+    const l=document.createElement('i');l.className='sl';el.appendChild(l);
+  };
+  nav.addEventListener('click',e=>{const el=e.target.closest('a,.fab');if(el)spot(el)},true);
+  const awal=nav.querySelector('a[href="'+(location.hash||'#home')+'"]');
+  if(awal)spot(awal);
 })();
 </script>
 </body>
