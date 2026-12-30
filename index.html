@@ -766,10 +766,39 @@ function tutorRender(){
     if(yt)v=`<button type="button" data-tyt="${yt[1]}" data-tu="${esc(u)}" aria-label="Putar ${esc(t)}" style="${box}aspect-ratio:16/9;position:relative;cursor:pointer;padding:0;overflow:hidden"><img src="https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#e00;color:#fff;display:grid;place-items:center;font-size:20px">▶</span></button>`;
     else if(/\.(mp4|webm)(\?|#|$)/i.test(u))v=`<video data-tu="${esc(u)}" style="${box}max-height:70vh" src="${esc(u)}" controls playsinline preload="metadata"></video>`;
     else v=`<a class="ad-go" data-tu="${esc(u)}" style="text-align:center" href="${esc(u)}" target="_blank" rel="noopener">▶ Tonton video</a>`;
-    return `<div class="box" style="margin-bottom:22px"><b style="display:block;margin-bottom:10px">🎬 ${esc(t)}</b>${v}<small data-tn="${esc(u)}" style="display:block;color:var(--mute);margin-top:8px">👁 ${tuNum(u)} orang masuk</small>${d?`<p style="color:var(--mute);margin-top:10px;white-space:pre-wrap">${esc(d)}</p>`:''}</div>`;
+    return `<div class="box" style="margin-bottom:22px"><button type="button" data-tshare="${esc(t)}" style="display:block;margin:0 0 10px;padding:4px 10px;font-family:inherit;font-weight:800;font-size:11px;border-radius:99px;background:transparent;border:1px solid var(--ac);color:var(--ac);cursor:pointer">📤 Bagikan</button><b style="display:block;margin-bottom:10px">🎬 ${esc(t)}</b>${v}<small data-tn="${esc(u)}" style="display:block;color:var(--mute);margin-top:8px">👁 ${tuNum(u)} orang masuk</small>${d?`<p style="color:var(--mute);margin-top:10px;white-space:pre-wrap">${esc(d)}</p>`:''}</div>`;
   }).join('');
+  tkLoad();
   tuLoad();
 }
+/* TikTok: pasang pemutar langsung (gambar video dibawa pemutarnya) */
+function tkLoad(){
+  document.querySelectorAll('#tutor a[data-tu]').forEach(async a=>{
+    const u=a.dataset.tu;
+    if(!/^https?:\/\/([\w-]+\.)?tiktok\.com\//i.test(u))return;
+    let id=(u.match(/\/(?:video|photo|v1)\/(\d{8,})/)||[])[1];
+    if(!id)try{
+      const j=await(await fetch('https://www.tiktok.com/oembed?url='+encodeURIComponent(u))).json();
+      id=j.embed_product_id||(String(j.html||'').match(/data-video-id="(\d+)"/)||[])[1];
+    }catch(e){}
+    if(!/^\d+$/.test(id||''))return; /* gagal dibaca: tombol lama tetap dipakai */
+    const k=document.createElement('iframe');
+    k.src='https://www.tiktok.com/player/v1/'+id;
+    k.title='Video TikTok';k.loading='lazy';k.dataset.tu=u;
+    k.style.cssText='width:100%;aspect-ratio:9/16;max-height:70vh;border:0;border-radius:14px;background:#000;display:block';
+    k.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';k.allowFullscreen=true;
+    a.replaceWith(k);
+  });
+}
+/* saat video TikTok mulai diputar: nyalakan suara & hitung penonton */
+addEventListener('message',ev=>{
+  if(ev.origin!=='https://www.tiktok.com'||!ev.data||ev.data.type!=='onStateChange'||ev.data.value!==1)return;
+  const k=[...document.querySelectorAll('#tutor iframe[data-tu]')].find(f=>f.contentWindow===ev.source);
+  if(!k||k.dataset.main)return;
+  k.dataset.main=1;
+  k.contentWindow.postMessage({type:'unMute','x-tiktok-player':true},'https://www.tiktok.com');
+  tuHit(k.dataset.tu);
+});
 /* jumlah orang yang masuk ke tiap video tutorial (satu perangkat dihitung sekali per video) */
 const TUV=new Map();
 const tuNum=u=>(TUV.get(u)||0).toLocaleString('id-ID');
@@ -788,6 +817,13 @@ async function tuHit(u){
     try{localStorage.setItem('xz_tuv',JSON.stringify([...done,u]))}catch(e){}
   }catch(e){TUSENT.delete(u)}
 }
+/* bagikan link halaman tutorial */
+document.addEventListener('click',e=>{
+  const x=e.target.closest('#tutor [data-tshare]');if(!x)return;
+  const u=location.origin+location.pathname+'#community',t=x.dataset.tshare;
+  const salin=()=>navigator.clipboard?navigator.clipboard.writeText(u).then(()=>alert('Link disalin')).catch(()=>prompt('Salin link ini:',u)):prompt('Salin link ini:',u);
+  if(navigator.share)navigator.share({title:t,text:t,url:u}).catch(err=>{if(err.name!=='AbortError')salin()});else salin();
+});
 document.addEventListener('click',e=>{
   const b=e.target.closest('#tutor button[data-tyt],#tutor a[data-tu]');if(!b)return;
   tuHit(b.dataset.tu);
