@@ -3,7 +3,7 @@
 <head>
 <meta name="theme-color" content="#0a1a36">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>MY GEME XITERZ ★</title>
 <link rel="preconnect" href="https://zuvwmexkcmgfwqzdbxiu.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -17,7 +17,10 @@ var SBU='https://zuvwmexkcmgfwqzdbxiu.supabase.co',SBK='sb_publishable_qS5BNDtgS
 var SBH={apikey:SBK,Authorization:'Bearer '+SBK};
 function sbGet(p){return fetch(SBU+'/rest/v1/'+p,{headers:SBH}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 function sbLoad(){return Promise.all([sbGet('xz_settings?id=eq.1&select=*').catch(function(){return[]}),sbGet('xz_apps?select=*&order=created_at.desc')])}
-window.__D=sbLoad();
+/* Muat daftar aplikasi dan pengaturan secara paralel agar daftar tidak menunggu pengaturan. */
+window.__SET=sbGet('xz_settings?id=eq.1&select=*').catch(function(){return[]});
+window.__APPS=sbGet('xz_apps?select=*&order=created_at.desc');
+window.__D=Promise.all([window.__SET,window.__APPS]);
 window.__A=sbGet('xz_announcements?select=*&order=created_at.desc').catch(function(){return[]});
 </script>
 <style>
@@ -460,6 +463,10 @@ a:active,button:active,.chip:active,.card:active,.uc:active,.tile:active,.round:
 .ad-dots{display:flex;justify-content:center;gap:7px;padding:10px 0 0}
 .ad-dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .2s}
 .ad-dots i.on{background:var(--ac);width:20px;border-radius:99px}
+
+/* Optimasi perangkat: matikan animasi mengambang berulang pada daftar agar scroll dan sentuhan lebih ringan. */
+#upd .uc,#trend .card,#lib .card{animation:none!important;will-change:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <style>/* ===== TEMA ES 3D ===== */
 body{background:#050b1a}
@@ -570,6 +577,94 @@ input,textarea,select{box-shadow:inset 0 4px 8px rgba(0,0,0,.45),0 1px 0 rgba(19
 #dsheet>div{width:100%;max-width:320px;background:#10204A;border:1px solid var(--line);border-radius:18px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:8px}
 #dsheet button{border:0;border-radius:12px;padding:12px;background:rgba(255,255,255,.1);color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}
 #dsheet button[data-h="all"]{background:#FF4D6A}
+</style>
+
+<style id="responsive-stability-fix">
+/* Responsif lintas ukuran layar, density/DPI, dan WebView Android */
+:root { color-scheme: dark; }
+html { width:100%; max-width:100%; min-width:0; overflow-x:hidden; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { width:100%; max-width:100%; min-width:0; min-height:100vh; min-height:100dvh; overflow-x:hidden; }
+*, *::before, *::after { box-sizing:border-box; }
+img, video, canvas, svg { max-width:100%; }
+.app { width:100%; max-width:720px; min-width:0; margin-inline:auto; padding-left:clamp(12px, 2.5vw, 18px); padding-right:clamp(12px, 2.5vw, 18px); }
+.hd { width:auto; min-width:0; margin-left:calc(-1 * clamp(12px, 2.5vw, 18px)); margin-right:calc(-1 * clamp(12px, 2.5vw, 18px)); padding-left:clamp(12px, 2.5vw, 18px); padding-right:clamp(12px, 2.5vw, 18px); }
+.hd .grow, .cinfo, .ub, .xt { min-width:0; }
+.hd .nm { overflow-wrap:anywhere; }
+.round { flex:0 0 auto; }
+.list, #trend, #lib { display:grid; grid-template-columns:minmax(0,1fr); width:100%; max-width:100%; min-width:0; }
+.card { width:100%; max-width:100%; min-width:0; overflow:hidden; }
+.thumb { flex:0 0 clamp(58px, 18vw, 76px); width:clamp(58px, 18vw, 76px); height:clamp(58px, 18vw, 76px); }
+.thumb img, .uimg img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
+.cinfo h3 { max-width:100%; overflow-wrap:anywhere; }
+.sub { min-width:0; flex-wrap:wrap; }
+.go { flex:0 0 34px; }
+.hero { width:100%; max-width:100%; min-width:0; overflow:hidden; }
+.hero::after { background-size:100% 100% !important; background-position:center !important; }
+#upd, .hs, .chips, .ad-sl { max-width:100%; min-width:0; -webkit-overflow-scrolling:touch; overscroll-behavior-inline:contain; }
+.hs, .chips, .ad-sl { touch-action:pan-x pan-y; }
+.bnav { width:calc(100% - 24px); left:12px; right:12px; max-width:520px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px minmax(0,1fr) minmax(0,1fr); padding-left:4px; padding-right:4px; }
+.bnav a { min-width:0; font-size:clamp(10px, 2.8vw, 12px); }
+.bnav .fab { width:clamp(58px, 17vw, 68px); height:clamp(58px, 17vw, 68px); }
+.chatfab, .premfab { right:max(14px, calc((100vw - 520px)/2 + 14px)); }
+.chat { height:100vh; height:100dvh; padding-bottom:env(safe-area-inset-bottom,0px); }
+.modal, .pp-ov { padding: max(12px, env(safe-area-inset-top,0px)) 12px max(12px, env(safe-area-inset-bottom,0px)); }
+.pp-card, .modal .box { width:100%; max-width:min(430px, 100%); max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)); overflow-y:auto; }
+button, a, input, select, textarea { max-width:100%; }
+@media (max-width:420px) {
+  .app { padding-left:12px; padding-right:12px; }
+  .hd { margin-left:-12px; margin-right:-12px; padding-left:12px; padding-right:12px; gap:7px; }
+  .logo { width:40px; height:40px; }
+  .nm { font-size:clamp(14px, 4.2vw, 18px); }
+  .tl { font-size:11px; }
+  .round { width:36px; height:36px; }
+  .card { gap:8px; padding:9px; }
+  .cinfo h3 { font-size:clamp(12px, 3.6vw, 14px); }
+  .sub { gap:5px; font-size:11px; }
+  .sub i { font-size:10px; }
+  .tg { font-size:9px; }
+  .sh h2 { font-size:clamp(17px, 5vw, 20px); }
+  .bnav { height:72px; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 58px minmax(0,1fr) minmax(0,1fr); }
+}
+@media (max-width:340px) {
+  .hd { gap:5px; }
+  .logo { width:34px; height:34px; }
+  .round { width:32px; height:32px; }
+  .nm { font-size:13px; }
+  .tl { font-size:10px; }
+  .thumb { flex-basis:54px; width:54px; height:54px; }
+  .bnav { left:8px; right:8px; width:calc(100% - 16px); grid-template-columns:minmax(0,1fr) minmax(0,1fr) 52px minmax(0,1fr) minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+}
+</style>
+
+
+<style id="xz-scroll-video-fix">
+/* Pulihkan scroll vertikal halaman utama dan jaga scroll horizontal kategori. */
+html{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;scroll-behavior:smooth!important}
+body{height:auto!important;min-height:100vh!important;min-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important}
+.app{height:auto!important;min-height:100vh!important;overflow:visible!important;overscroll-behavior: auto!important}
+#v-home,#v-lib,#v-com,#v-info{height:auto!important;min-height:0!important;overflow:visible!important}
+#tutor{width:100%;max-width:100%;min-width:0}
+#tutor .box{width:100%;max-width:100%;min-width:0;overflow:hidden}
+#tutor iframe,#tutor video{display:block;width:100%;max-width:100%;border:0;border-radius:14px;background:#000;margin:0 auto}
+#tutor iframe{height:auto;aspect-ratio:9/16;max-height:78vh;max-height:78dvh}
+#tutor video{height:auto;max-height:78vh;object-fit:contain}
+.chips,.hs,.ad-sl{touch-action:pan-x pan-y!important;-webkit-overflow-scrolling:touch!important}
+.bnav{bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+</style>
+
+<style id="xz-transition-player-final">
+/* Kembalikan transisi asli halaman dan gerakan kartu saat berpindah/scroll. */
+#v-home,#v-lib,#v-com,#v-info{animation:vin .35s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+html,body{scroll-behavior:smooth!important}
+body{touch-action:pan-y!important}
+/* Pemutar TikTok resmi tetap berada di dalam halaman, bukan tautan aplikasi. */
+#tutor iframe{display:block;width:100%;max-width:100%;aspect-ratio:9/16;height:auto;max-height:78dvh;border:0;border-radius:14px;background:#000;margin:0 auto}
+#tutor .box{min-width:0;max-width:100%;overflow:hidden}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}#v-home,#v-lib,#v-com,#v-info{animation:none!important}}
 </style>
 </head>
 <body>
@@ -684,19 +779,30 @@ function paint(st,data){
 function failMsg(){const m='<div class="empty">Gagal memuat data. Periksa koneksi internet.<br><br><button class="chip on" onclick="location.reload()">Muat ulang</button></div>';$('upd').innerHTML=m;$('trend').innerHTML=m}
 async function init(){
   let cached='';
-  try{const c=localStorage.getItem(CK);if(c){cached=c;const j=JSON.parse(c);paint(j.st,j.apps)}}catch(e){}
-  let d;
-  const tmo=()=>new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),12000));
-  try{d=await Promise.race([window.__D,tmo()])}
-  catch(e){
-    try{d=await Promise.race([sbLoad(),tmo()])}   // coba sekali lagi
-    catch(e2){if(!cached)failMsg();return}
+  try{
+    const c=localStorage.getItem(CK);
+    if(c){cached=c;const j=JSON.parse(c);paint(j.st,j.apps)}
+  }catch(e){}
+  const timeout=(ms)=>new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),ms));
+  /* Tampilkan aplikasi segera setelah endpoint aplikasi menjawab. Jangan tunggu settings. */
+  try{
+    const rows=await Promise.race([window.__APPS||sbGet('xz_apps?select=*&order=created_at.desc'),timeout(10000)]);
+    const st=S||{};
+    const fresh=JSON.stringify({st,apps:rows||[]});
+    if(fresh!==cached){try{localStorage.setItem(CK,fresh)}catch(e){};paint(st,rows||[])}
+  }catch(e){
+    if(!cached)failMsg();
+    /* Kalau jaringan putus, data cache tetap ditampilkan dan tidak dikosongkan. */
   }
-  const st=(d[0]&&d[0][0])||{},rows=d[1]||[];
-  const fresh=JSON.stringify({st,apps:rows});
-  if(fresh===cached)return;
-  try{localStorage.setItem(CK,fresh)}catch(e){}
-  paint(st,rows);
+  /* Pengaturan menyusul; keterlambatan settings tidak menahan tampilan utama. */
+  try{
+    const settings=await Promise.race([window.__SET||sbGet('xz_settings?id=eq.1&select=*'),timeout(7000)]);
+    const st=(settings&&settings[0])||S||{};
+    if(JSON.stringify(st)!==JSON.stringify(S)){
+      S=st;applySettings();renderAll();
+      try{localStorage.setItem(CK,JSON.stringify({st:S,apps:apps}))}catch(e){}
+    }
+  }catch(e){}
 }
 function annItems(){
   const L=ANN.filter(x=>x.active!==false).map(x=>({t:x.title||'Pengumuman',b:x.body||'',d:x.created_at}));
@@ -783,10 +889,11 @@ function tkLoad(){
     }catch(e){}
     if(!/^\d+$/.test(id||''))return; /* gagal dibaca: tombol lama tetap dipakai */
     const k=document.createElement('iframe');
-    k.src='https://www.tiktok.com/player/v1/'+id;
-    k.title='Video TikTok';k.loading='lazy';k.dataset.tu=u;
-    k.style.cssText='width:100%;aspect-ratio:9/16;max-height:70vh;border:0;border-radius:14px;background:#000;display:block';
-    k.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';k.allowFullscreen=true;
+    k.src='https://www.tiktok.com/player/v1/'+id+'?controls=1&progress=1&play=1&volume=1&fullscreen=1&music_info=0&description=0';
+    k.title='Video tutorial TikTok';k.loading='lazy';k.dataset.tu=u;
+    k.style.cssText='width:100%;max-width:100%;aspect-ratio:9/16;height:auto;max-height:78vh;border:0;border-radius:14px;background:#000;display:block;margin:0 auto;';
+    k.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen; web-share');k.allowFullscreen=true;k.setAttribute('referrerpolicy','origin');
+    k.setAttribute('scrolling','no');
     a.replaceWith(k);
   });
 }
@@ -956,7 +1063,7 @@ function refreshDl(){
     if(ch)syncDl();
   }).catch(function(){}).then(function(){_dlBusy=false});
 }
-setInterval(refreshDl,15000);
+setInterval(refreshDl,30000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshDl()});
 window.addEventListener('hashchange',function(){setTimeout(refreshDl,300)});
 document.addEventListener('click',e=>{
@@ -1032,7 +1139,7 @@ async function delSync(){
     r.forEach(x=>{const el=document.querySelector('#chl .cm[data-id="'+x.id+'"]');if(el){el.querySelector('p').textContent=DELTXT;el.classList.add('del')}});
   }catch(e){}
 }
-setInterval(()=>{if(CH.open&&!document.hidden)delSync()},5000);
+setInterval(()=>{if(CH.open&&!document.hidden)delSync()},15000);
 function delMenu(el){
   if($('dsheet'))return;
   const id=el.dataset.id,d=document.createElement('div');d.id='dsheet';
@@ -1610,7 +1717,7 @@ $('chf').onsubmit=e=>{
 };
 $('chf').querySelector('button').addEventListener('pointerdown',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){chatPoll();unrPoll()}});
-unrPoll();setInterval(unrPoll,6000);
+unrPoll();setInterval(unrPoll,15000);
 
 let _rt;
 function liveDl(id,n){
@@ -1702,8 +1809,8 @@ async function xzBan(){
   }catch(e){}
 }
 /* cadangan kalau sinyal langsung tidak sampai */
-setInterval(()=>{if(!document.hidden)xzBan()},10000);
-setInterval(()=>{if(!document.hidden)xzSync()},20000);
+setInterval(()=>{if(!document.hidden)xzBan()},30000);
+setInterval(()=>{if(!document.hidden)xzSync()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)xzSync()});
 /* cek ringan tiap 6 detik: ada APK baru / dihapus? */
 let _cek=false;
@@ -1713,7 +1820,7 @@ async function xzCek(){
     if(r.map(x=>x.id).join()!==apps.map(x=>x.id).join())xzSync()}catch(e){}
   _cek=false;
 }
-setInterval(xzCek,6000);
+setInterval(xzCek,60000);
 window.addEventListener('online',xzSync);
 window.addEventListener('pageshow',e=>{if(e.persisted)xzSync()});
 window.initRT=function(){try{
@@ -1731,7 +1838,7 @@ window.initRT=function(){try{
 }catch(e){}};
 if(window.supabase)initRT();
 applySettings();
-if(!apps.length){$('upd').innerHTML=ld3('Memuat update…');$('trend').innerHTML=ld3('Memuat mod…')}
+if(!apps.length){$('upd').innerHTML=ld3('Menghubungkan… menyiapkan update');$('trend').innerHTML=ld3('Menyiapkan daftar trending…')}
 try{const b=JSON.parse(localStorage.getItem('xz_ban')||'null');if(b&&(!b.end||b.end>Date.now()))banShow(b.end)}catch(e){}
 xzBan();
 init();
@@ -2167,5 +2274,77 @@ new MutationObserver(hias).observe(document.body,{childList:true,subtree:true});
 cari();
 })();
 </script>
+
+<style id="xz-scroll-transitions-v2">
+/* Transisi scroll konsisten untuk Updates, Trending, dan Library di browser HP */
+#upd .uc, #trend .card, #lib .card,
+#v-home > .sh, #v-lib > .pt, #v-lib > .sb, #v-lib > .chips, #v-lib > .cnt {
+  animation: none !important;
+}
+.xz-scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0,22px,0) scale(.985);
+  transition: opacity .48s ease, transform .58s cubic-bezier(.2,.75,.25,1);
+  will-change: opacity, transform;
+}
+#upd .uc.xz-scroll-reveal { transform: translate3d(28px,0,0) scale(.98); }
+.xz-scroll-reveal.xz-scroll-in { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+#upd .uc.xz-scroll-reveal.xz-scroll-in { transform: translate3d(0,0,0) scale(1); }
+@media (prefers-reduced-motion: reduce) {
+  .xz-scroll-reveal, #upd .uc.xz-scroll-reveal { opacity:1!important; transform:none!important; transition:none!important; }
+}
+</style>
+<script id="xz-scroll-transitions-v2-js">
+(()=>{
+  const selectors = '#upd .uc, #trend .card, #lib .card, #v-home > .sh, #v-lib > .pt, #v-lib > .sb, #v-lib > .chips, #v-lib > .cnt';
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  const seen = new WeakSet();
+  const observers = new Map();
+  const getObserver = root => {
+    const key = root || document;
+    if (observers.has(key)) return observers.get(key);
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('xz-scroll-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { root: root || null, threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+    observers.set(key, io);
+    return io;
+  };
+  function watch(root=document) {
+    const scope = root === document ? document : root;
+    if (scope.matches && scope.matches(selectors)) add(scope);
+    scope.querySelectorAll && scope.querySelectorAll(selectors).forEach(add);
+  }
+  function add(el) {
+    if (seen.has(el)) return;
+    seen.add(el);
+    el.classList.add('xz-scroll-reveal');
+    const horizontal = el.closest('#upd');
+    getObserver(horizontal || null).observe(el);
+  }
+  function start() {
+    watch();
+    ['upd','trend','lib'].forEach(id => {
+      const host = document.getElementById(id);
+      if (!host) return;
+      new MutationObserver(records => records.forEach(r => r.addedNodes.forEach(n => {
+        if (n.nodeType === 1) watch(n);
+      }))).observe(host, { childList:true, subtree:true });
+    });
+    // Saat berpindah tab, elemen Library yang baru terlihat langsung dihitung ulang.
+    window.addEventListener('hashchange', () => requestAnimationFrame(() => watch()), {passive:true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
+</script>
+
 </body>
 </html>
