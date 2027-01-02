@@ -2027,13 +2027,47 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode();giftCheck()}
     var q=OV.querySelectorAll('.xzst-t b');if(q.length===4){q[0].textContent=p2(d);q[1].textContent=p2(h);q[2].textContent=p2(m);q[3].textContent=p2(s)}
     if(r<=0&&!prev){clearInterval(TM);TM=null;setTimeout(check,1200)}
   }
+  /* ===== AKSES ADMIN SAAT MAINTENANCE ===== */
+  var AK='xz_admin_akses',BG=null,OPEN=false;
+  try{OPEN=sessionStorage.getItem(AK)==='1'}catch(e){}
+  function hs(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  var PW=hs('abdillah'+'0'); // ganti password di sini
+  function setOpen(v){OPEN=v;try{v?sessionStorage.setItem(AK,'1'):sessionStorage.removeItem(AK)}catch(e){}}
+  function badge(on){
+    if(!on){if(BG){BG.remove();BG=null}return}
+    if(BG)return;
+    BG=document.createElement('button');BG.type='button';BG.className='xzad-bg';BG.textContent='Mode admin · Kunci lagi';
+    BG.onclick=function(){setOpen(false);location.reload()};
+    document.body.appendChild(BG);
+  }
+  function adminBox(){
+    var w=document.createElement('div');w.className='xzad';
+    w.innerHTML='<button type="button" class="xzad-b">🔒 Akses Admin</button>'
+      +'<form class="xzad-f" hidden><input type="password" placeholder="Password admin" aria-label="Password admin" autocomplete="off"><button type="submit">Masuk</button></form>'
+      +'<div class="xzad-e" role="alert"></div>';
+    var b=w.querySelector('.xzad-b'),f=w.querySelector('form'),i=w.querySelector('input'),e=w.querySelector('.xzad-e');
+    b.onclick=function(){f.hidden=!f.hidden;if(!f.hidden)i.focus()};
+    f.onsubmit=function(ev){
+      ev.preventDefault();
+      if(hs(i.value)!==PW){e.textContent='Password salah.';i.value='';i.focus();return}
+      if(!prev)setOpen(true);
+      hide();if(!prev)badge(true);
+    };
+    return w;
+  }
+  st.textContent+='.xzad{margin-top:18px}.xzad button{font:inherit;font-weight:800;font-size:14px;cursor:pointer;border-radius:99px;padding:11px 20px;border:1px solid #5ee7ff;background:transparent;color:#5ee7ff}'
+   +'.xzad-f{display:flex;gap:8px;margin-top:12px}.xzad-f[hidden]{display:none}.xzad-f input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 16px;border-radius:99px;border:1px solid #362b59;background:#140f26;color:#fff}'
+   +'.xzad .xzad-f button{background:#5ee7ff;color:#04121f}.xzad-e{color:#ff5d73;font-size:13px;margin-top:8px}'
+   +'.xzad-bg{position:fixed;left:12px;top:calc(8px + env(safe-area-inset-top,0px));z-index:2147482000;font:800 12px system-ui,sans-serif;padding:8px 14px;border-radius:99px;border:0;background:#F59E0B;color:#1c1300;cursor:pointer}';
   function hide(){
     clearInterval(TM);TM=null;if(OV){OV.remove();OV=null}cur='';lock(false);
   }
   function show(mode,title,msg,endMs){
     if(OV&&cur===mode&&ends===endMs){var t=OV.querySelector('h1'),m=OV.querySelector('.xzst-m');if(t)t.textContent=title;if(m)m.textContent=msg;return}
-    hide();cur=mode;ends=endMs;
+    hide();
     var mt=mode==='maintenance';
+    if(mt&&OPEN&&!prev){badge(true);return}
+    badge(false);cur=mode;ends=endMs;
     var perm=!mt&&endMs-Date.now()>1e11; // sisa waktu sangat lama = permanen
     OV=document.createElement('div');OV.className='xzst'+(mt?'':' sp');OV.setAttribute('role','alert');
     OV.innerHTML='<div class="xzst-c"><div class="xzst-i">'+(mt?ICM:ICS)+'</div>'
@@ -2043,11 +2077,12 @@ acctRender();renderPremCard();if(CH.reg){loadPrem();ensureCode();giftCheck()}
         +'<div class="xzst-e">Web kembali normal sekitar <b>'+E(fmtEnd(endMs))+'</b></div>':'')
       +'<a class="xzst-wa" href="https://whatsapp.com/channel/0029Vb7Atub96H4Whbd17o3E" target="_blank" rel="noopener">Masuk Saluran WhatsApp</a>'
       +'<div class="xzst-f">MY GEME XITERZ</div></div>';
+    if(mt){var f0=OV.querySelector('.xzst-f');f0.parentNode.insertBefore(adminBox(),f0)}
     document.body.appendChild(OV);lock(true);
     if(mt){tick();TM=setInterval(tick,1000)}
   }
   function apply(j){
-    if(!j||j.mode==='off'||!(j.remaining_sec>0)){try{localStorage.removeItem(CK)}catch(e){}if(OV)hide();return}
+    if(!j||j.mode==='off'||!(j.remaining_sec>0)){try{localStorage.removeItem(CK)}catch(e){}if(j){setOpen(false);badge(false)}if(OV)hide();return}
     var endMs=Date.now()+j.remaining_sec*1000;
     var mt=j.mode==='maintenance';
     var perm=!mt&&j.remaining_sec>1e8;
